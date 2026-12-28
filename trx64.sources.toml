@@ -2808,3 +2808,40 @@ from = "blocks/trx-services/trx-register-io/trx_sys.v"
 to = "blocks/trx-services/trx-register-io/trx_sys.v"
 sha256 = "cc69b70e462fe635408a142b160262408496a1bfb18397e8afcd2fdb8aa98a5d"
 mode = "100644"
+
+[[source]]
+id = "repo/stage"
+release = "stage-1.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "f9c56b742ea44a63f2a5e5a225e1f5e54b007f42"
+archive_sha256 = "d4bc7417ee9f42eb86d2dd2691f42c1ceaa21b3cfa7f7c81b4b2ac1ccb0cd0b3"
+
+[[source.file]]
+from = "blocks/repo/stage/tools/LICENSE-stage.txt"
+to = "tools/LICENSE-stage.txt"
+sha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/repo/stage/tools/build_core.sh"
+to = "tools/build_core.sh"
+sha256 = "330b2fcdc35817e48d09981a44d116c0a8750d169e1439992486917a67f6fd85"
+mode = "100755"
+
+[[source.file]]
+from = "blocks/repo/stage/tools/build_core.tcl"
+to = "tools/build_core.tcl"
+sha256 = "b53b8f141195e9f0ff403defa9394261d2a7386155c2495e277415ef78f2c819"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/repo/stage/tools/stage_core.py"
+to = "tools/stage_core.py"
+sha256 = "adf2524034a018a3f2c0b4162b1eb71df09583f653ff84e17a59664f8f049018"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/repo/stage/tools/vivado_lib.tcl"
+to = "tools/vivado_lib.tcl"
+sha256 = "c263cc324a490d5a09269064db2c88344a1a56dce2ec063293158f97eae7a555"
+mode = "100644"
