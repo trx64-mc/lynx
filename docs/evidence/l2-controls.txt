@@ -1,0 +1,8 @@
+pass l2 lynx (control eep): an EEPROM not connected to the cartridge pins fails (2 checks)
+pass l2 lynx (control padrot): a pad that does not turn with the picture fails (2 checks)
+pass l2 lynx (control cols): a frame writer with COLS 152 for a picture of w 160 fails (2 checks)
+pass l2 lynx (control hold): the app's reset hold (CTRL b0) left out of the machine's reset fails (2 checks)
+pass l2 lynx (control halt): app_pause in the halt line fails (2 checks)
+pass l2 lynx (control nolock): a clock that never locks fails (2 checks)
+pass l2 lynx (control odd): a COLS of 161 is refused at elaboration by the writer
+pass l2 lynx (control noflush): a cartridge cache that is not flushed for a new image fails (2 checks)

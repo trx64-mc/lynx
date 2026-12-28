@@ -1,0 +1,181 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Made from the example core's file (cores/example/app/desc.toml). Owned by this core, yours to change; it is not part of the host contract.
+# What this file fixes: a 160 x 160 RGB565 picture ([video] w and h: the frame writer's COLS and LINES, the register block's PIX_W and GEOM_LINES): the canvas that holds the
+# Lynx's 160 x 102 picture and its turn by 90 degrees (rtl/lynx_frame.v), shown 3 x 3 for 1920 x 1080 on a host without the scaler (the Scale row of the base makes it larger),
+# four buffers at the reset values of FB_BASE and FB_STRIDE.
+#
+# The description of the Atari Lynx core (record 6 of its .cor, compiled by the SDK's tools/descrec.py): its identity, the library that is its code, the picture,
+# Freeze, the boot ROM, the settings, the cartridge, the USB pads. The registers are named as "block.property" of gateware.toml. `bin/menusim --desc app/desc.toml` of the
+# SDK shows the menu on the Mac.
+toml_a = "gateware.toml"
+
+[core]
+id = "LYNX"
+name = "Atari Lynx"
+title = "Atari Lynx"
+short_title = "LYNX"
+folder = "lynx"
+store = "Atari Lynx Settings"
+min_contract = 1
+reset_ms = 20
+hooks = "lynx"                # the code of the core is the library lynx (lib/lynx.cc): it exports the core hooks and the cartridge slot
+caps = ["pad"]                # the USB gamepads
+service_op = "pad.poll"       # the pad service writes lynx.pad on every report
+service_period_ms = 16
+needs_program = "Choose a .lnx, .lyx or .o file in Library (F3); the boot ROM goes in roms/lynxboot.img"   # held until the slot has a cartridge; the menu opens at Library
+program_ext = ".lnx"
+
+# 160 x 160 shown 3 x 3 (480 x 480), centred on 1920 x 1080; the buffers are the reset values of FB_BASE / FB_STRIDE (cores/lynx/rtl/lynx_regs.v)
+[video]
+w = 160
+h = 160
+scale = 3
+x0 = 720
+y0 = 300
+fb_base = "video.fb_base.reset"
+fb_stride = "video.fb_stride.reset"
+nbuf = 4
+reg_latest = "video.fb_latest"
+reg_seq = "video.frame_seq"
+reg_fb_base = "video.fb_base"
+reg_fb_stride = "video.fb_stride"
+
+[freeze]
+reg_status = "machine.status"
+mask = 0x02
+timeout_ms = 200
+
+# ---- the boot ROM the person supplies (T361 D8): nothing of Atari's is in the repository, the .cor or a release. The machine does not start without it; the menu names a
+# file that is missing, and a file of the wrong size or content is refused with the SHA-1 the machine expects (lynx.put_boot, lib/lynx.cc).
+[[rom]]
+role = "Lynx boot ROM (512 bytes)"
+names = ["lynxboot.img", "lynxboot.bin", "lynx.bin"]
+sizes = [512]
+required = true
+put_op = "lynx.put_boot"
+
+# ---- settings
+# the turn of the picture and of the cross: Auto takes the cartridge's header (.lnx byte 58: none, left, right)
+[[core_setting]]
+key = "Rotation"
+group = "video"
+values = ["Auto (cartridge)", "None", "Left", "Right"]
+default = 0
+when = "live"
+apply = "lynx.set_rotation"
+
+# the System Mode of the host's outputs (HDMI and the A/V port) and the raster that goes with it: the operation lynx.set_system (lib/lynx.cc) asks the host for the 50 or 60 Hz HDMI row
+# (picture_set_system) and sets VMODE b0 (the 60 Hz raster, layer2_lynx.v). The value is the System Mode: 0 PAL, 1 NTSC, 2 PAL-60. The base applies it at every start, before the
+# start hook (core-example #8). The Lynx runs at its own rate (50 to 79 Hz, the game's); the host's screen shows the newest whole frame.
+[[core_setting]]
+key = "Video system"
+group = "video"
+values = ["PAL (50 Hz)", "NTSC (60 Hz)", "PAL-60 (60 Hz)"]
+default = 1
+when = "live"
+apply = "lynx.set_system"
+
+# the cartridge's EEPROM: Auto takes the .lnx header (byte 60: 1..5 = 93C46 .. 93C86, bit 7 the 8 bit organisation); a header without it, and a .lyx, have none
+[[core_setting]]
+key = "EEPROM"
+group = "memory"
+values = ["Auto (cartridge)", "None", "93C46 (128 B)", "93C56 (256 B)", "93C66 (512 B)", "93C76 (1 KB)", "93C86 (2 KB)"]
+default = 0
+when = "reset"
+apply = "lynx.set_eeprom"
+
+[[core_setting]]
+key = "EEPROM width"
+group = "memory"
+values = ["Auto (cartridge)", "8 bit", "16 bit"]
+default = 0
+when = "reset"
+apply = "lynx.set_eeprom_width"
+
+[[core_setting]]
+key = "Save Changed Cartridge"
+group = "memory"
+values = ["Off", "Ask", "Auto"]
+default = 2
+apply = "writeback.mode"
+
+[[core_setting]]
+key = "Pad map"
+group = "input"
+values = ["Default", "Custom"]
+apply = "pad.set_map"
+
+# ---- tasks
+[[task]]
+label = "Reset"
+op = "machine.cold_reset"
+closes_menu = true
+
+[[task]]
+label = "Reload ROMs, reset"
+op = "machine.reload_roms"
+closes_menu = true
+
+[[task]]
+group = "input"
+label = "Map buttons, pad 1"
+op = "menu.pad_map_1"
+
+[[task]]
+group = "input"
+label = "C64 key table"
+op = "lynx.keytable"
+
+[[task]]
+label = "Save picture to file"
+op = "lynx.save"
+
+# ---- the cartridge
+[[media]]
+name = "Cartridge"
+state = "lynx.cartridge"
+exts = ".lnx,.lyx,.o"
+mount = "Play"
+
+[[media]]
+name = "EEPROM"
+state = "lynx.eeprom"
+
+[[filetype]]
+ext = ".lnx"
+  [[filetype.action]]
+  label = "Play"
+  op = "lynx.load"
+  bind = [ { arg = "path", file = true } ]
+  closes_menu = true
+  job = true
+
+[[filetype]]
+ext = ".lyx"
+  [[filetype.action]]
+  label = "Play"
+  op = "lynx.load"
+  bind = [ { arg = "path", file = true } ]
+  closes_menu = true
+  job = true
+
+[[filetype]]
+ext = ".o"
+  [[filetype.action]]
+  label = "Play"
+  op = "lynx.load"
+  bind = [ { arg = "path", file = true } ]
+  closes_menu = true
+  job = true
+
+# the mount slot of the core's own engine (lib/lynx.cc: slot_spec, slot_mount, slot_eject): "Persist medium mounts" stores the cartridge's path and mounts it again at the next start
+[mount]
+names = ["Cartridge"]
+
+# ---- the USB pads: bit n of lynx.pad is buttons[n]
+[pad]
+output = "registers"
+per_pad = true
+regs = [0x1014, 0]            # lynx.pad (the pad section takes numbers, not names)
+buttons = ["Up", "Down", "Left", "Right", "A", "B", "Option 1", "Option 2", "Pause"]
+default = ["up", "down", "left", "right", "face_right", "face_bottom", "select", "start", "r"]

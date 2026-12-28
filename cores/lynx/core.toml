@@ -1,0 +1,32 @@
+# The Atari Lynx core: MiSTer's Atari Lynx machine (VHDL) on HDMI and the A/V port, its own app, network and USB/SD through the base, no drive.
+# One flat table: the large-core build (tools/build.sh reads features, defs, rtl, vhdl2008, include_dirs, data_files), the pack
+# (tools/pack_core.sh reads name, version, short, icon, install_dir, install_stage).
+id           = "lynx"
+name         = "Atari Lynx"                 # the .cor manifest's name; app/desc.toml [core] name is the same text
+short        = "LYNX"
+version      = "0.1.0"
+experimental = true
+# the files the gateware reads besides this core's own: the rows of stage.toml (stage path = file of this repository; the build stages each
+# into build/lynx/stage/). Only the files stage.toml and this table name are built.
+# the host's build switches: features = the host blocks besides the core (uci, jtag, streams), defs = Verilog defines for the whole design.
+features     = "jtag"
+defs         = ""
+# the core's own RTL besides layer2_lynx.v, read in this order by the build
+rtl          = [
+               "rtl/lynx_regs.v", "rtl/lynx_cregs.v", "rtl/lynx_xfer.v", "rtl/lynx_clk_load.v",
+               "rtl/lynx_jrd.v", "rtl/lynx_pixw.v", "rtl/lynx_clk.v",
+               "rtl/lynx_pad.v", "rtl/lynx_frame.v", "rtl/lynx_audio.v",
+               "rtl/lynx_cart.v", "rtl/lynx_eeprom.v", "rtl/dpram.vhd",
+               "rtl/mister/registerpackage.vhd", "rtl/mister/export.vhd", "rtl/mister/reg_mikey.vhd",
+               "rtl/mister/reg_suzy.vhd", "rtl/mister/SyncRamDual.vhd", "rtl/mister/SyncFifoFallThrough.vhd",
+               "rtl/mister/bus_savestates.vhd", "rtl/mister/reg_savestates.vhd", "rtl/mister/statemanager.vhd",
+               "rtl/mister/savestates.vhd", "rtl/mister/dummyregs.vhd", "rtl/mister/timer_module.vhd",
+               "rtl/mister/timer.vhd", "rtl/mister/sound_module.vhd", "rtl/mister/sound.vhd",
+               "rtl/mister/display_dma.vhd", "rtl/mister/cart.vhd", "rtl/mister/math.vhd",
+               "rtl/mister/joypad.vhd", "rtl/mister/serial.vhd", "rtl/mister/gpu.vhd",
+               "rtl/mister/cpu.vhd", "rtl/mister/lynxboot.vhd", "rtl/mister/memorymux.vhd",
+               "rtl/mister/overlay.vhd", "rtl/mister/fpsoverlay.vhd", "rtl/mister/header.vhd",
+               "rtl/mister/lynx_cheats.vhd", "rtl/mister/lynxTop.vhd", "rtl/lynx_wrap.vhd"]
+# the machine is VHDL-2008 (the GHDL flags of sim/l2/mkmachine.sh); Verilog first, then the VHDL in an order GHDL accepts (a package before its users): Vivado reads either
+vhdl2008     = true
+icon         = "logo/icon.rgb565"

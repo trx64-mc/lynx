@@ -1,0 +1,9 @@
+frames written: 11, frames equal to the reference: [6, 7, 8, 9, 10]
+frame period (clocks of 64 MHz): [1068472, 1068492, 1068492] -> 59.90 Hz
+sound: 97.4 ms after the first tone
+  voice 1008.1 Hz: peak at 1008.0 Hz (-0.00 %), level 125942676
+  voice 2016.1 Hz: peak at 2016.1 Hz (-0.00 %), level 125897434
+  voice 508.1 Hz: peak at 508.1 Hz (-0.01 %), level 125947820
+  voice 686.8 Hz: peak at 686.9 Hz (0.01 %), level 125946288
+  strongest line outside the four bands: 41983243 of 125947820
+PASS

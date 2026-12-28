@@ -1,0 +1,20 @@
+buf_a rot 0: 0 of 25600 words differ
+buf_b rot 0: 0 of 25600 words differ
+buf_c rot 0: 0 of 25600 words differ
+PASS
+buf_a rot 1: 0 of 25600 words differ
+buf_b rot 1: 0 of 25600 words differ
+buf_c rot 1: 0 of 25600 words differ
+PASS
+buf_a rot 2: 0 of 25600 words differ
+buf_b rot 2: 0 of 25600 words differ
+buf_c rot 2: 0 of 25600 words differ
+PASS
+tone 500 Hz, offset 1000 ppm, 0.50 s: 23017 reads, biggest jump 783.0, tone's own step 785.3, jumps above 1.02 x step + 2: 0, ticks seen 23976
+tone 1000 Hz, offset 1000 ppm, 0.50 s: 23017 reads, biggest jump 1565.0, tone's own step 1569.7, jumps above 1.02 x step + 2: 0, ticks seen 23976
+tone 3000 Hz, offset 1000 ppm, 0.50 s: 23017 reads, biggest jump 4644.0, tone's own step 4682.2, jumps above 1.02 x step + 2: 0, ticks seen 23976
+tone 6000 Hz, offset 1000 ppm, 0.50 s: 23017 reads, biggest jump 8930.0, tone's own step 9184.4, jumps above 1.02 x step + 2: 0, ticks seen 23976
+tone 1000 Hz, offset -1000 ppm, 0.50 s: 23064 reads, biggest jump 1562.0, tone's own step 1569.7, jumps above 1.02 x step + 2: 0, ticks seen 24024
+tone 1000 Hz, offset 1000 ppm, 0.50 s: 23017 reads, biggest jump 3114.0, tone's own step 1569.7, jumps above 1.02 x step + 2: 16, ticks seen 23976
+pass control: a hold of the previous mean fails the same test
+PASS audio

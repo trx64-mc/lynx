@@ -1,0 +1,48 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.034s
+
+OK
+Host test: cores/lynx/app/tests/test_lynx.cc (SDK 0.8.1)
+ok   line 159: lynx_register(&api, &rec) == 0
+ok   line 163: all && rec.nstates == 3 && rec.nexport_list == 1 && strcmp(rec.export_list[0].name, "corehooks") == 0 && rec.export_list[0].major == 1
+ok   line 169: lynx_register(&bad, &r2) != 0
+ok   line 176: call_blob("lynx.put_boot", boot, 100, msg, sizeof msg) == OPE_FAILED && strstr(msg, "512 bytes") && bios_n == 0
+ok   line 177: call_blob("lynx.put_boot", boot, 512, msg, sizeof msg) == OPE_FAILED && strstr(msg, "e4ed47fae31693e016b081c6bda48da5b70d7ccb") && strstr(msg, "SHA-1") && bios_n == 0
+ok   line 182: call_blob("lynx.put_boot", boot, 512, msg, sizeof msg) == OPE_OK && bios_n == 512 && memcmp(bios, boot, 512) == 0 && regs[off(DRV_lynx_run_ADDR)] == 1
+ok   line 189: call_path("lynx.load", "/usb0/games/a.lnx", msg, sizeof msg) == OPE_OK
+ok   line 190: memcmp(dwin, img, n) == 0 && strcmp(state("lynx.cartridge"), "a.lnx") == 0
+ok   line 191: romw_n == 5 && romw[0].addr == 0 && romw[0].data == ('L' | 'Y' << 8) && romw[1].data == ('N' | 'X' << 8) && romw[2].addr == 4 && romw[2].data == 0x0200
+ok   line 192: regs[off(DRV_lynx_rot_ADDR)] == 1
+ok   line 193: regs[off(DRV_lynx_run_ADDR)] == 0
+ok   line 194: hooks->release(msg, sizeof msg) == 0 && regs[off(DRV_lynx_run_ADDR)] == 1 && !(regs[off(DRV_machine_ctrl_ADDR)] & 1)
+ok   line 196: regs[off(DRV_lynx_rot_ADDR)] == 2
+ok   line 198: regs[off(DRV_lynx_rot_ADDR)] == 0
+ok   line 200: hooks->init(msg, sizeof msg) == 0 && (regs[off(DRV_machine_ctrl_ADDR)] & 1)
+ok   line 205: call_path("lynx.load", "/usb0/games/b.lnx", msg, sizeof msg) == OPE_OK && romw[2].data == 0x0400
+ok   line 206: memcmp(dwin, img, n) == 0 && memcmp(dwin + 64 + 160 * 1024, img + 64, 96 * 1024) == 0
+ok   line 211: call_path("lynx.load", "/usb0/games/c.lnx", msg, sizeof msg) == OPE_FAILED && strstr(msg, "two banks") && romw_n == 0
+ok   line 214: call_path("lynx.load", "/usb0/games/d.lnx", msg, sizeof msg) == OPE_FAILED && strstr(msg, "512 KB") && romw_n == 0
+ok   line 215: call_path("lynx.load", "/usb0/games/none.lnx", msg, sizeof msg) == OPE_FAILED
+ok   line 221: call_path("lynx.load", "/usb0/games/e.lnx", msg, sizeof msg) == OPE_OK && regs[off(DRV_lynx_run_ADDR)] == 1
+ok   line 222: hooks->slot_eject(0, msg, sizeof msg) == 0 && regs[off(DRV_lynx_run_ADDR)] == 0 && state("lynx.cartridge")[0] == 0
+ok   line 229: call_path("lynx.load", "/usb0/games/x.lnx", msg, sizeof msg) == OPE_FAILED && strstr(msg, "did not take") && state("lynx.cartridge")[0] == 0
+ok   line 237: call_path("lynx.load", "/usb0/games/f.lyx", msg, sizeof msg) == OPE_OK && regs[off(DRV_lynx_romsize_ADDR)] == (300 & 0xFF) && regs[off(DRV_lynx_romsize_ADDR) + 1] == 1
+ok   line 238: memcmp(dwin, lyx, 300) == 0 && romw_n == 5 && romw[4].addr == 8 && romw[4].data == (uint32_t)(lyx[8] | lyx[9] << 8)
+ok   line 239: dwin[300] == lyx[0]
+ok   line 246: call_path("lynx.load", "/usb0/games/g.o", msg, sizeof msg) == OPE_OK && romw_n == 65 && romw[64].addr == 128 && romw[0].data == 0x0880 && dwin[0] == 0 && dwin[10] == 0
+ok   line 253: call_path("lynx.load", "/usb0/games/h.lnx", msg, sizeof msg) == OPE_OK
+ok   line 254: regs[off(DRV_lynx_eep_type_ADDR)] == 1 && regs[off(DRV_lynx_eep_org8_ADDR)] == 1 && strstr(state("lynx.eeprom"), "93C46") && wb_registered
+ok   line 255: strstr(wb_medium.path, "/saves/h.eep") != nullptr
+ok   line 256: regs[off(DRV_lynx_eeprom_ADDR)] == 0xFF && regs[off(DRV_lynx_eeprom_ADDR) + 127] == 0xFF
+ok   line 263: wb_pending && wb_flush()
+ok   line 265: ef && ef->n == 128 && ef->data[3] == 0x5A && memcmp(ef->data, regs + off(DRV_lynx_eeprom_ADDR), 128) == 0
+ok   line 268: call_path("lynx.load", "/usb0/games/h.lnx", msg, sizeof msg) == OPE_OK && regs[off(DRV_lynx_eeprom_ADDR) + 3] == 0x5A
+ok   line 277: !pending && ef && ef->data[9] != 0x77
+ok   line 281: regs[off(DRV_lynx_eep_type_ADDR)] == 0 && !wb_registered
+ok   line 284: regs[off(DRV_lynx_eep_type_ADDR)] == 5 && regs[off(DRV_lynx_eep_org8_ADDR)] == 0 && wb_registered
+ok   line 290: call_path("lynx.load", "/usb0/games/i.lnx", msg, sizeof msg) == OPE_OK && regs[off(DRV_lynx_eep_type_ADDR)] == 0 && !wb_registered
+ok   line 294: board_sys == 1 && regs[off(DRV_machine_vmode_ADDR)] == 1
+ok   line 296: board_sys == 0 && regs[off(DRV_machine_vmode_ADDR)] == 0
+ok   line 297: call_path("lynx.keytable", "", msg, sizeof msg) == OPE_OK && strstr(dlg_text, "F1") && strstr(dlg_text, "Pause")
+PASS

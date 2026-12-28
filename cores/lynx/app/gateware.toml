@@ -1,0 +1,306 @@
+# Made from the example core's file (cores/example/app/gateware.toml). Owned by this core, yours to change; it is not part of the host contract.
+#
+# Made from the example core's file (cores/example/app/gateware.toml). Owned by this core, yours to change; it is not part of the host contract.
+#
+# TOML A of the Atari Lynx core (T239.3 D55 of MultiCore): the gateware's registers as capabilities. Page 0 is the common register block cores/lynx/rtl/lynx_regs.v with the
+# parameters of cores/lynx/layer2_lynx.v (ID "LYNX", 160 lines of 160 pixels); page 1 is the core's own, cores/lynx/rtl/lynx_cregs.v (block "lynx" below). The host decodes
+# 0x101A0000-0x101AFFFF to the core's window cw_*, so a register's offset is its address minus 0x101A0000. desc.toml names a register of this file as
+# "block.property" (the SDK's tools/descrec.py), so each number stands once.
+# Not described: page 6 (0x101A6000-0x101A6FFF), which lynx_regs forwards to the host's pixel layer; the host's TOML A owns that layer.
+[io]
+iobase = 0x10000000
+u2p_io_base = 0x10100000
+
+[identity]
+id = "LYNX"
+block = "ident"
+
+# 000-00B: the ID "LYNX" (byte 0 first, the parameter ID of lynx_regs), the caps bytes, the layer-2 contract the core was written for, and the build word (the host's USR_ACCESS)
+[[block]]
+name = "ident"
+module = "lynx_regs"
+owner = "base"
+address = 0x101A0000
+size = 0xC
+  [[block.property]]
+  name = "id"
+  offset = 0x0
+  width = 32
+  dir = "r"
+  [[block.property]]
+  name = "caps"
+  offset = 0x4
+  width = 8
+  dir = "r"
+  [[block.property]]
+  name = "caps2"
+  offset = 0x5
+  width = 8
+  dir = "r"
+  [[block.property]]
+  name = "contract"
+  offset = 0x6
+  width = 8
+  dir = "r"
+  [[block.property]]
+  name = "build"
+  offset = 0x8
+  width = 32
+  dir = "r"
+
+# 010 IRQ_EN, 014 IRQ_CAUSE (write 1 clears): b7 page flip done (px_ev_flip), b6 video frame start (px_ev_vsync)
+[[block]]
+name = "irq"
+module = "lynx_regs"
+owner = "base"
+address = 0x101A0010
+size = 0x5
+  [[block.property]]
+  name = "irq_en"
+  offset = 0x0
+  width = 8
+  dir = "rw"
+  [[block.property]]
+  name = "irq_cause"
+  offset = 0x4
+  width = 8
+  dir = "rw"
+    [[block.property.field]]
+    name = "vsync"
+    shift = 6
+    bits = 1
+    [[block.property.field]]
+    name = "flip"
+    shift = 7
+    bits = 1
+
+# 020-027: the host's DDR2 calibration
+[[block]]
+name = "ddr_cal"
+module = "lynx_regs"
+owner = "base"
+address = 0x101A0020
+size = 0x8
+  [[block.property]]
+  name = "ddr_cal0"
+  offset = 0x0
+  width = 32
+  dir = "r"
+  [[block.property]]
+  name = "ddr_cal1"
+  offset = 0x4
+  width = 32
+  dir = "r"
+
+# 035-038: the picture's geometry, the parameters GEOM_LINES and PIX_W of lynx_regs (this core: 160 lines of 160 pixels, the canvas). GEOM_LINES is a 16 bit value at 035-036
+[[block]]
+name = "geom"
+module = "lynx_regs"
+owner = "base"
+address = 0x101A0035
+size = 0x4
+  [[block.property]]
+  name = "lines"
+  offset = 0x0
+  width = 16
+  dir = "r"
+  [[block.property]]
+  name = "pix_w"
+  offset = 0x2
+  width = 16
+  dir = "r"
+
+# 0A0-0AB: the machine. ctrl b0 holds the core in reset (the init hook sets it, the release hook clears it), b1 halts it; vmode b0 the 60 Hz raster
+# (the operation lynx.set_system writes it); status b0 in reset, b1 held; frames is the core's own 32 bit word (the frames the machine completed)
+[[block]]
+name = "machine"
+module = "lynx_regs"
+owner = "core"
+address = 0x101A00A0
+size = 0xC
+  [[block.property]]
+  name = "ctrl"
+  offset = 0x0
+  width = 8
+  dir = "rw"
+    [[block.property.field]]
+    name = "reset_hold"
+    shift = 0
+    bits = 1
+    [[block.property.field]]
+    name = "halt"
+    shift = 1
+    bits = 1
+  [[block.property]]
+  name = "vmode"
+  offset = 0x1
+  width = 8
+  dir = "rw"
+    [[block.property.field]]
+    name = "r60"
+    shift = 0
+    bits = 1
+  [[block.property]]
+  name = "status"
+  offset = 0x4
+  width = 8
+  dir = "r"
+    [[block.property.field]]
+    name = "in_reset"
+    shift = 0
+    bits = 1
+    [[block.property.field]]
+    name = "held"
+    shift = 1
+    bits = 1
+  [[block.property]]
+  name = "frames"
+  offset = 0x8
+  width = 32
+  dir = "r"
+
+# 0C0-0CB: the picture's frame buffers. fb_base and fb_stride have the reset values of fbb_r and fbs_r in lynx_regs.v: the host's REU block, four buffers one megabyte apart
+[[block]]
+name = "video"
+module = "lynx_regs"
+owner = "core"
+address = 0x101A00C0
+size = 0xC
+  [[block.property]]
+  name = "fb_latest"
+  offset = 0x0
+  width = 8
+  dir = "r"
+  [[block.property]]
+  name = "frame_seq"
+  offset = 0x1
+  width = 8
+  dir = "r"
+  [[block.property]]
+  name = "fb_overruns"
+  offset = 0x2
+  width = 16
+  dir = "r"
+  [[block.property]]
+  name = "fb_base"
+  offset = 0x4
+  width = 32
+  dir = "rw"
+    [[block.property.state]]
+    name = "reset"
+    value = 0x01C00000
+  [[block.property]]
+  name = "fb_stride"
+  offset = 0x8
+  width = 32
+  dir = "rw"
+    [[block.property.state]]
+    name = "reset"
+    value = 0x00100000
+
+# 1000-1FFF: the core's own registers (cores/lynx/rtl/lynx_cregs.v, its header says what each does). run: the machine runs (0: held in reset; the app loads the
+# boot ROM and the cartridge with it at 0). rot: the picture's turn and the pad's (0 none, 1 clockwise, 2 counter-clockwise). eep_type / eep_org8: the cartridge's EEPROM
+# (0 none, 1..5 = 93C46, 56, 66, 76, 86; org8 the 8 bit organisation). romsize: the cartridge's bytes for a file without a header. romw_*: the 16 bit words the machine's
+# header test and the BS93 loader take. bios_*: the 512 byte boot ROM, bios_data puts the byte at bios_addr and adds 1. pad: the app's pad word. flush: the cartridge
+# cache forgets its lines. misses..au_ticks: statistics. eeprom: the EEPROM's bytes (2 KB, byte n at 0x1800 + n).
+[[block]]
+name = "lynx"
+module = "lynx_cregs"
+owner = "core"
+address = 0x101A1000
+size = 0x1000
+  [[block.property]]
+  name = "run"
+  offset = 0x0
+  width = 8
+  dir = "rw"
+  [[block.property]]
+  name = "rot"
+  offset = 0x1
+  width = 8
+  dir = "rw"
+  [[block.property]]
+  name = "eep_type"
+  offset = 0x2
+  width = 8
+  dir = "rw"
+  [[block.property]]
+  name = "eep_org8"
+  offset = 0x3
+  width = 8
+  dir = "rw"
+  [[block.property]]
+  name = "romsize"
+  offset = 0x4
+  width = 32
+  dir = "rw"
+  [[block.property]]
+  name = "romw_data"
+  offset = 0x8
+  width = 16
+  dir = "rw"
+  [[block.property]]
+  name = "romw_addr"
+  offset = 0xA
+  width = 32
+  dir = "rw"
+  [[block.property]]
+  name = "romw_go"
+  offset = 0xF
+  width = 8
+  dir = "w"
+  [[block.property]]
+  name = "bios_addr"
+  offset = 0x10
+  width = 16
+  dir = "rw"
+  [[block.property]]
+  name = "bios_data"
+  offset = 0x12
+  width = 8
+  dir = "w"
+  [[block.property]]
+  name = "pad"
+  offset = 0x14
+  width = 16
+  dir = "rw"
+  [[block.property]]
+  name = "flush"
+  offset = 0x18
+  width = 8
+  dir = "w"
+  [[block.property]]
+  name = "xto"
+  offset = 0x1C
+  width = 8
+  dir = "rw"
+  [[block.property]]
+  name = "misses"
+  offset = 0x20
+  width = 32
+  dir = "r"
+  [[block.property]]
+  name = "stalls"
+  offset = 0x24
+  width = 32
+  dir = "r"
+  [[block.property]]
+  name = "eep_dirty"
+  offset = 0x28
+  width = 16
+  dir = "r"
+  [[block.property]]
+  name = "lost"
+  offset = 0x2A
+  width = 16
+  dir = "r"
+  [[block.property]]
+  name = "au_ticks"
+  offset = 0x2C
+  width = 16
+  dir = "r"
+  [[block.property]]
+  name = "eeprom"
+  offset = 0x800
+  width = 8
+  dir = "rw"

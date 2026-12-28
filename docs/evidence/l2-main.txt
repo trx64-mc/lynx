@@ -1,0 +1,57 @@
+ident 0x584E594C
+ok   the ID is "LYNX"
+ok   the host's row stride (w x 2 bytes of app/desc.toml [video]) is a multiple of 16 (pix_layer.v PX_STRIDE)
+ok   the registers geom.pix_w and geom.lines are the descriptor's w and h
+reset FB_BASE 0x01C00000 FB_STRIDE 0x00100000; descriptor 0x01C00000 0x00100000
+ok   the registers' reset values are the descriptor's fb_base and fb_stride (RTL and TOML agree)
+JTAG: ident 0x584E594C, fb_base 0x01C00000, eeprom word 0xFFFFFF5A
+ok   JTAG reads the window as the app does (trxdbg trx: ident, video.fb_base, the EEPROM bytes on page 1)
+JTAG beside the app: app_ok 1, last JTAG word 0x584E594C, 16 app reads
+ok   JTAG and the app read the window at the same time, each its own word
+ok   init's hold (CTRL b0): STATUS b0 = 1
+ok   the boot ROM and the two test cartridges are 512 bytes
+ok   the machine took every word of the boot ROM and of the header (lynx.xto = 0)
+ok   the EEPROM's contents are read back through the window (page 1, 0x800)
+ok   release: the machine runs (STATUS b0 = 0, b1 held = 0)
+cartridge 1: picture differs in 0 of 25600 words; frames 7, c_ reads 105, e_ writes 22400
+ok   the cartridge's picture (160 x 102 centred in the 160 x 160 canvas, its EEPROM results in the last line) is in the buffers, word for word
+ok   a frame is published (video.fb_latest b7, video.frame_seq moved)
+ok   the frames lie where the host's layer reads them (rows of w * 2 bytes, nothing outside the buffers)
+ok   EEPROM contents after the sequence: [0] = $77 written, [1] = $FF erased, [2] = $22 kept with the write disabled
+EEPROM write counter 3
+ok   the write counter moved by three (two writes and one erase; the disabled write counts nothing)
+ok   the cartridge cache reads inside the image's window
+ok   init's hold (CTRL b0): the machine is in reset (STATUS b0 = 1), no frame
+ok   release (CTRL b0 = 0): the machine runs again
+ok   after the reset the cartridge starts again and draws the same picture
+frames in 300 ms: 18
+ok   the machine counts frames at 60 Hz (machine.frames: 17 to 19 in 0.3 s)
+sound: 14401 samples at 48 kHz; strongest line outside the four bands 93.7
+  voice 1008.1 Hz: peak at 1008.1 Hz (-0.00 %), level 2565.5
+  voice 2016.1 Hz: peak at 2016.1 Hz (-0.00 %), level 2548.8
+  voice 508.1 Hz: peak at 508.1 Hz (-0.00 %), level 2581.0
+  voice 686.8 Hz: peak at 686.8 Hz (+0.00 %), level 2574.0
+ok   S6: all four voices at the right pitch at the host's 48 kHz (each peak within 1 %, twice the strongest line outside the bands)
+sound: biggest step between two samples 15265
+ok   S7: pad word up, left, A, Option 1, Pause -> JOYSTICK $A9 SWITCHES $01 (expected $A9 $01)
+ok   S7: pad word down, right, B, Option 2 -> JOYSTICK $56 SWITCHES $00 (expected $56 $00)
+ok   S7: joystick port 1: up and fire -> JOYSTICK $81 SWITCHES $00 (expected $81 $00)
+ok   S7: joystick port 2: down and left -> JOYSTICK $60 SWITCHES $00 (expected $60 $00)
+ok   S7: keys Space, F1, F3, P -> JOYSTICK $0E SWITCHES $01 (expected $0E $01)
+ok   S7: picture turned clockwise: pad right is up -> JOYSTICK $80 SWITCHES $00 (expected $80 $00)
+ok   S7: picture turned clockwise: pad up is left -> JOYSTICK $20 SWITCHES $00 (expected $20 $00)
+ok   S7: picture turned counter-clockwise: pad left is up -> JOYSTICK $80 SWITCHES $00 (expected $80 $00)
+ok   S7: picture turned counter-clockwise: pad down is left -> JOYSTICK $20 SWITCHES $00 (expected $20 $00)
+ok   S5: the picture turned clockwise: 160 x 160 canvas, the 102 x 160 picture centred, word for word (0 words differ)
+ok   S5: the picture turned counter-clockwise: 160 x 160 canvas, the 102 x 160 picture centred, word for word (0 words differ)
+ok   S5: turned back, the picture is the first one again
+raster: 504 x 312 dots of 4 sys_clk (50.12 Hz)
+ok   the raster is 504 x 312 (50 Hz)
+ok   VMODE b0: the raster is 501 x 263 (60 Hz)
+cartridge 2: picture differs in 0 words
+ok   S3: a second cartridge (other bytes at the same addresses) shows its own picture after the first (flush, reset, run)
+ok   Freeze: the app's stop holds the machine (STATUS b1 = 1)
+ok   Freeze: no frame while held
+ok   Freeze released: the machine runs on
+c_ reads 254, e_ writes 307200, cartridge cache misses 26, stall clocks 37409, lost frames 0, sound ticks 17247
+PASS

@@ -1,0 +1,26 @@
+# Made from the example core's file (cores/example/app/ue2emu.toml). Owned by this core, yours to change; it is not part of the host contract.
+#
+# The Atari Lynx core as its app sees it in ue2emu (the layout of MultiCore's cores/ddt_novic/app/ue2emu.toml): the ID word and the reset values of
+# the register block (cores/lynx/rtl/lynx_regs.v with the parameters of cores/lynx/layer2_lynx.v), the hand-over page the round starts it with.
+name = "lynx"
+id = "LYNX"                  # layer2_lynx.v ID 32'h584E594C, byte 0 first
+board = "multicore"          # the ICAP loader answers 0x7A: the multicore profile, "Return to host menu"
+
+[regs]
+0x0A0 = 0x00                 # CTRL (lynx_regs.v, reset 0x00): no reset hold (the app's init hook sets it, its release hook clears it)
+0x0A1 = 0x00                 # VMODE: the 50 Hz raster
+0x0A4 = 0x01                 # STATUS: b0 in reset (the machine waits for a cartridge: RUN = 0)
+0x0C6 = 0xC0                 # FB_BASE 0x01C00000 (lynx_regs.v, its reset value)
+0x0C7 = 0x01
+0x0CA = 0x10                 # FB_STRIDE 0x00100000
+
+[handover]
+core = "Atari Lynx"                     # the manifest's name (core.toml name)
+id = "lynx"                       # core.toml id
+path = "/Usb0/cores/lynx.cor"
+video = "1080p"
+
+# The round of tools/emu_round.sh puts zero-filled stand-ins where the boot ROM belongs: the app refuses it (size and SHA-1 are checked) and stays on its ROM page, which names
+# the file it wants (T361 S1).
+[round]
+ends = "rompage"
