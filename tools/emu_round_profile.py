@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
-# Adapted from trx64-mc/core-example tools/ue2emu_core.py at ab7db40 (unchanged); the emulator round of tools/emu_round.sh uses it.
+# Adapted from trx64-mc/core-example tools/emu_round_profile.py at ab7db40 (unchanged); the emulator round of tools/emu_round.sh uses it.
 """A core in ue2emu from the core's own files - no script names a core: its app started alone (step 12 of a core lane, tests/coreapp/emu/core_round.sh) or
 under the host app (the host menu lane, tests/hostapp/emu_host.sh).
 
 A core's emulator profile is cores/<core>/app/ue2emu.toml (the ID word and the register values its app reads at start, the hand-over page; S44 of the
 emulator). The rest comes from the core's .cor (its manifest and its app) and its data description cores/<core>/app/desc.toml.
 
-  tools/ue2emu_core.py profile <core> <cor> <dir>   writes the profile for --core-dir: <dir>/<key>.toml, the core's ue2emu.toml with symbols = "coreapp.elf" in front
+  tools/emu_round_profile.py profile <core> <cor> <dir>   writes the profile for --core-dir: <dir>/<key>.toml, the core's ue2emu.toml with symbols = "coreapp.elf" in front
                                                     (the ELF of the program the core runs once the host started it, beside the profile). <key> is the name the
                                                     emulator looks the profile up by: the manifest's id. Prints <key>.toml.
-  tools/ue2emu_core.py facts <core> <cor> <dir>     the round host -> core -> menu -> host as shell assignments: kind (always large), cname (the manifest's name), prof
+  tools/emu_round_profile.py facts <core> <cor> <dir>     the round host -> core -> menu -> host as shell assignments: kind (always large), cname (the manifest's name), prof
                                                     (the profile's file in <dir>, named as by `profile`), ident (the profile's ID word and the description's name, as
                                                     the core app's "[core]" line says them), hold (the menu hotkey's modifier as ue2emu key names, empty when the core
                                                     has no [hotkeys]: its menu opens with the menu button), magic (a large core: its entry, the boot magic the emulator
                                                     logs), start_ms (the time the start takes)
-  tools/ue2emu_core.py roms <core> <dir>            zero-filled stand-ins of the ROM files the core needs to start (no ROM is in the repository) in <dir>: each [[rom]]
+  tools/emu_round_profile.py roms <core> <dir>            zero-filled stand-ins of the ROM files the core needs to start (no ROM is in the repository) in <dir>: each [[rom]]
                                                     that is required or part of a set, and the [romset]'s example, at their first size. Prints the files.
-  tools/ue2emu_core.py direct <core> <cor>          the core's app started alone (--core with the profile, no host) as shell assignments: prof (the profile's path),
+  tools/emu_round_profile.py direct <core> <cor>          the core's app started alone (--core with the profile, no host) as shell assignments: prof (the profile's path),
                                                     ident and hold (as for facts), start (running: the machine runs once the ROMs are in; program: the core waits for a
                                                     program, its menu opens by itself and stays open until one runs; menu_first: the menu is its screen and does not
                                                     close; rompage: the profile's [round] ends = "rompage", the round ends on the app's ROM page), stick_cor (the .cor's path on the USB stick, from the profile's [handover] path /Usb0/...), rom_dir (the
                                                     .cor's core folder's roms/ on the stick, where the app looks for ROM files). Refused: a .cor that is not the
                                                     core's, a hand-over that names another core than the .cor's manifest or a .cor that is not on the stick.
-  tools/ue2emu_core.py firmware <cor> <elf> <out>   <out>: the ELF of the app's link with the bytes of the .cor's app record in its loaded segments, so the emulator
+  tools/emu_round_profile.py firmware <cor> <elf> <out>   <out>: the ELF of the app's link with the bytes of the .cor's app record in its loaded segments, so the emulator
                                                     runs the .cor's own app with the link's symbols. The packer sets the heap word of the image (cor_pack.py app_heap),
                                                     so the two may differ in that word and nowhere else; refused: another load address, entry or size, a difference
                                                     outside the heap word, or a byte of the record in no segment that is not 0. Prints the record's size and SHA-256.

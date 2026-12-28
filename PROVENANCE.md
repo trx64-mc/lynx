@@ -77,7 +77,7 @@ the way the Lynx wires the chip as the emulators Handy and Mednafen document it;
 and `layer2_lynx.v` came from `trx64mc-cli init` (the example core's files, GPL-3.0-or-later); they are changed for the Lynx; the originals are in https://github.com/trx64-mc/core-example (`cores/example/`). The example's test picture
 (`lynx_dots.v`, `lynx_video.v`) is removed. `cores/lynx/rtl/lynx_xfer.v` is `exelvision_xfer.v` of the Exelvision core (https://github.com/trx64-mc/exelvision, same authors, GPL-3.0-or-later), copied
 under the name `lynx_xfer` and nothing else changed. `cores/lynx/sim/l2/tb_l2.cpp`, `l2.sh` and `unisim.v` are made from the example's layer2 bench (`cores/example/sim/l2/`, as the
-Exelvision core made them), changed for this core. `tools/emu_round.sh` and `tools/ue2emu_core.py` are the Exelvision core's copies (adapted from core-example's `tests/coreapp/emu/core_round.sh`, `ab7db40`), unchanged. `blocks/` is the kit's, see `trx64.sources.toml`.
+Exelvision core made them), changed for this core. `tools/emu_round.sh` and `tools/emu_round_profile.py` are the Exelvision core's copies (adapted from core-example's `tests/coreapp/emu/core_round.sh`, `ab7db40`), unchanged. `blocks/` is the kit's, see `trx64.sources.toml`.
 
 ## Not in this repository
 

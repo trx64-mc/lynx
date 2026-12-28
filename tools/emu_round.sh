@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Adapted from trx64-mc/core-example tests/coreapp/emu/core_round.sh at ab7db40: the core's own app alone in ue2emu - no host app, no host menu, no IPROG. The .cor's app boots as the firmware
-# (tools/ue2emu_core.py firmware: the bytes of the .cor's app record in the app's ELF, so the emulator has the link's symbols) on the machine of the core's
+# (tools/emu_round_profile.py firmware: the bytes of the .cor's app record in the app's ELF, so the emulator has the link's symbols) on the machine of the core's
 # profile cores/<core>/app/ue2emu.toml (--core: the ID word, the registers, the hand-over page). The .cor lies on the USB stick at the hand-over's path, the
-# zero-filled stand-ins of the ROM files the core needs in its core folder (tools/ue2emu_core.py roms). The round proves from the console, in this order:
+# zero-filled stand-ins of the ROM files the core needs in its core folder (tools/emu_round_profile.py roms). The round proves from the console, in this order:
 #   1. the app identifies the core: its line "phase core identified: [core] <ID word> <name>," (the profile's ID word, desc.toml's name)
 #   2. the core starts: "phase boot_start returned (running)", or "(waiting for a program)" for a core whose desc.toml [core] has needs_program
 #   3. the menu opens ("[core] menu open"): by the menu hotkey (desc.toml [hotkeys] mod held with RESTORE), by the menu button (`rocker up`) for a core
@@ -39,9 +39,9 @@ fi
 [ -d "$emu_roms" ] || skip "no ROM folder $emu_roms"
 "$UE2EMU" run --help >/dev/null 2>&1 || skip "no emulator ($UE2EMU)"
 # prof, ident, hold, start (running | program | menu_first | rompage), stick_cor, rom_dir
-facts="$(python3 -I "$ROOT/tools/ue2emu_core.py" direct "$core" "$cor")" || fail "no facts of the round (the reason above)"
+facts="$(python3 -I "$ROOT/tools/emu_round_profile.py" direct "$core" "$cor")" || fail "no facts of the round (the reason above)"
 eval "$facts"
-case "$start" in running|program|menu_first|rompage) ;; *) fail "unknown start \"$start\" (tools/ue2emu_core.py direct)" ;; esac
+case "$start" in running|program|menu_first|rompage) ;; *) fail "unknown start \"$start\" (tools/emu_round_profile.py direct)" ;; esac
 mkdir -p "$out"; out="$(cd "$out" && pwd -P)"
 cor="$(cd "$(dirname "$cor")" && pwd -P)/$(basename "$cor")"; elf="$(cd "$(dirname "$elf")" && pwd -P)/$(basename "$elf")"
 w="$out/work"; rm -rf "$w" "$out"/core-*.png "$out/round-flash.bin"; mkdir -p "$w/stick/$rom_dir"
@@ -49,8 +49,8 @@ w="$out/work"; rm -rf "$w" "$out"/core-*.png "$out/round-flash.bin"; mkdir -p "$
 awk '/^\[/ { skip = ($0 ~ /^\[round\]/) } !skip' "$prof" > "$w/ue2emu.toml" || fail "the profile cannot be read ($prof)"
 prof="$w/ue2emu.toml"
 cp "$cor" "$w/stick/$stick_cor"
-python3 -I "$ROOT/tools/ue2emu_core.py" roms "$core" "$w/stick/$rom_dir" > "$out/stand-ins.txt" || fail "no ROM stand-ins (the reason above)"
-python3 -I "$ROOT/tools/ue2emu_core.py" firmware "$cor" "$elf" "$w/app.elf" > "$out/app.txt" || fail "the ELF is not the link of the .cor's app (the reason above)"
+python3 -I "$ROOT/tools/emu_round_profile.py" roms "$core" "$w/stick/$rom_dir" > "$out/stand-ins.txt" || fail "no ROM stand-ins (the reason above)"
+python3 -I "$ROOT/tools/emu_round_profile.py" firmware "$cor" "$elf" "$w/app.elf" > "$out/app.txt" || fail "the ELF is not the link of the .cor's app (the reason above)"
 
 q() { local s="${1//\\/\\\\}"; printf '"%s"' "${s//\"/\\\"}"; }   # a text of the control language: double quotes, \" and \\ escaped
 menu_key() { if [ -n "$hold" ]; then printf 'hold %s\nwait 300\nrestore\nwait 300\nrelease %s\n' "$hold" "$hold"; else printf 'rocker up\n'; fi; }
