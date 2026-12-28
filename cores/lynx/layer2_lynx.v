@@ -12,7 +12,7 @@
 // (core-example's docs/upstream/core-guide.md, "The frame buffer the host reads").
 // What this file fixes: a 160 x 160 canvas, which stands in four places that change together: lynx_pixw's COLS and LINES, lynx_regs' PIX_W and GEOM_LINES,
 // lynx_frame's raster, app/desc.toml [video] w and h. ID "LYNX", four buffers at 0x01C00000, the cartridge at 0x02000000.
-// The large-core build (tools/build.sh) renames the module to `layer2`, the module the host top instantiates, and builds host and core flat as one bitstream
+// The large-core build (tools/build_core.sh) renames the module to `layer2`, the module the host top instantiates, and builds host and core flat as one bitstream
 // (a large core). What the core does not use sits at the idle value of the host's decoupler: no drive, no IEC, no cartridge port.
 // Network, USB and SD are the host's (the app uses them through the base); the way back to the host menu is the ICAP loader of the host top.
 `timescale 1ns / 1ps

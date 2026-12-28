@@ -1,90 +1,92 @@
-# Atari Lynx core for TRX64 MultiCore
+# Atari Lynx for TRX64U MultiCore
 
-The Atari Lynx on the C64 Ultimate and U64 Elite II (xc7a50tfgg484-1), made with the gateware kit (`kit-0.1.0`, `trx64mc-cli` 0.2.1, SDK 0.8.1): the machine is the VHDL of
-MiSTer's AtariLynx core (Robert Peip and contributors, GPL 2 or later, see `NOTICE`, `PROVENANCE.md`) on its own 64 MHz clock; the cartridge is read from the DDR2, the
-picture and the sound go to the host's HDMI and A/V port. Spec: T361 of TRX64U-MultiCore.
+The Atari Lynx (1989) for TRX64U MultiCore on the C64 Ultimate and the Ultimate 64 Elite II (XC7A50T or XC7A100T).
+The machine is the VHDL of [MiSTer's Atari Lynx core](https://github.com/MiSTer-devel/AtariLynx_MiSTer) by Robert Peip and contributors, GNU GPL version 2; `PROVENANCE.md` names every file and every change.
 
-## State (2026-12-25)
+**A test version.** The registry lists it as experimental and as a test version. What is known to work and what is not is under [State](#state).
 
-Experimental, never built into a bitstream and never on a board. What is proven in simulation: the whole layer2 with the real machine runs the
-test cartridge (`cores/lynx/sim/l2`): the picture word for word in the host's buffers, the EEPROM, the four voices, the buttons, a second cartridge after the first; the app
-library passes its host test (`bash tools/test.sh`). Vivado (S9) and the board are open.
+## What you need
 
-## What you supply
+- MultiCore host 0.3.8 or later; `Restart Core` needs host 0.4.0.
+- Your own copy of the Lynx's boot ROM in the folder `cores/lynx/roms/` on the card or stick:
 
-- the boot ROM `lynxboot.img` (512 bytes, SHA-1 `e4ed47fae31693e016b081c6bda48da5b70d7ccb`) in the core's folder `roms/` (the menu names a missing or wrong file and what it expects);
-- cartridges: `.lnx` (with header: bank size, rotation, EEPROM), `.lyx` (no header), `.o` (a BS93 program, runs without a cartridge). At most one bank of 512 KB: a header that names
-  two banks or more is refused with the reason.
-- EEPROM games: the type and width come from the `.lnx` header (byte 60); a header without it has no EEPROM (the settings "EEPROM" and "EEPROM width" name one by hand). The saves are
-  `saves/<name>.eep`, written back by the base's write-back service (setting "Save Changed Cartridge").
-- free homebrew for a first test: `bash tools/homebrew.sh` builds the cc65 Lynx samples (zlib licence) from source.
+  | File name | Size | SHA-1 |
+  |---|---|---|
+  | `lynxboot.img` (also taken: `lynxboot.bin`, `lynx.bin`) | 512 bytes | `e4ed47fae31693e016b081c6bda48da5b70d7ccb` |
+
+  The core does not start without it. The menu names the file when it is missing, and refuses a wrong one with the SHA-1 it expects.
+- Your own cartridges, in any folder; choose one in the Library (F3).
+
+No boot ROM, cartridge or game is in this repository or in a release. Problems and wishes: https://github.com/Jondalar/TRX64U-MultiCore/issues
+
+## Install
+
+The host's F5 Download shows the core when test versions are switched on. Or by hand from the [releases](https://github.com/trx64-mc/lynx/releases): `lynx.cor` for a board with the XC7A50T, `lynx_100T.cor` for one
+with the XC7A100T (F8 System of host 0.4.0 names the board's FPGA). On the card the file is `lynx.cor` in both cases.
+
+## Cartridges
+
+| File | What it is |
+|---|---|
+| `.lnx` | a cartridge with the 64 byte header: bank size, rotation, EEPROM |
+| `.lyx` | a cartridge without a header, 64 to 512 KB |
+| `.o` | a program with the `BS93` header; it runs without a cartridge |
+
+- One bank of at most 512 KB. A header that names two banks, or a larger file, is refused with the reason: the machine core reads one bank only.
+- Turned games: `Rotation` = Auto takes the header; the directions turn with the picture.
+- EEPROM saves: type and width come from the header (byte 60); the settings `EEPROM` and `EEPROM width` name one by hand. The save is `cores/lynx/saves/<cartridge>.eep`, written by itself
+  (setting `Save Changed Cartridge`).
+- Free programs to try: `bash tools/homebrew.sh` builds the Lynx samples of cc65 (zlib licence) from source.
 
 ## Controls
 
-USB pad: the d-pad, A and B, Select = Option 1, Start = Option 2, R = Pause (re-map in the menu). Joystick in either port: directions and fire = A. C64 or USB keyboard:
-Space = B, F1 = Option 1, F3 = Option 2, P = Pause. A turned picture (setting "Rotation", Auto takes the cartridge's header) turns the directions with it.
+| Lynx | USB pad | C64 or USB keyboard | Joystick, either port |
+|---|---|---|---|
+| Directions | d-pad | | directions |
+| A | the right face button | | fire |
+| B | the lower face button | SPACE | |
+| Option 1 | Select | F1 | |
+| Option 2 | Start | F3 | |
+| Pause | R | P | |
 
-## Picture
+`Map buttons, pad 1` in the menu changes the pad. `C64 key table` in the menu shows this list. The first two rows of F1 are `Reset` (the machine starts again from its boot ROM, the cartridge stays in) and
+`Restart Core` (the core starts completely new).
 
-The machine's 160 x 102 picture is drawn into a 160 x 160 buffer (at the top left; turned by 90 degrees for rotated games), and the app cuts the host's pixel layer
-to it, so it is shown as large as the video mode allows (see `docs/plan.md`, "Picture size").
+## State
 
-## Repository
+On a board (0.1.0, XC7A50T, 2026-12-25): Roadblasters and a diagnostic cartridge start, with sound; the inputs work.
+0.2.0 has the same machine on a newer SDK and is not tried on a board yet. The XC7A100T was never tried on a board.
 
-A TRX64 MultiCore core for c64u (xc7a50tfgg484-1), made with `trx64mc-cli init` (profile standard). Everything in this repository is
-yours: change the HDL, the app, the scripts and the workflow as you need. Nothing here reads core-example or any other checkout.
+Known faults and limits:
 
-| Path | What it is |
-|---|---|
-| `cores/lynx/` | the core: `core.toml` (build and package settings), `layer2_lynx.v`, `rtl/`, `app/` |
-| `cores/lynx/stage.toml` | where the large-core build stages each input file (`[files]`: stage path = file of this repository) |
-| `blocks/<group>/<name>/` | the kit components you imported (kit `kit-0.1.0`), with their notices; only the files `stage.toml` lists are built |
-| `tools/` | the build, lint, test and package scripts (`bash tools/<stage>.sh`); CI runs the same scripts |
-| `sdk.pin` | the exact App SDK release (`sdk-0.8.1`) |
-| `trx64.toml` | repository settings (`[vivado]` host and image, `[registry]`) |
-| `trx64.sources.toml` | where imported files came from (pristine sha256); only `trx64mc-cli update` reads it, the build never does |
-| `trx64.answers.toml` | the answers this project was made from; `trx64mc-cli init --answers trx64.answers.toml --non-interactive --store STORE DIR` makes it again |
-| `tests/` | the project's own checks (`bash tools/test.sh`) |
+- **Tetris does not start.** The cause is not known.
+- No cartridge with two banks or more than 512 KB, no ComLynx, no savestates, no rewind.
+- EEPROM saves and turned games are checked in simulation and in the app's test only, not on a board.
 
-## Local commands
+## What is checked
 
-```sh
-git add -A && git commit -m "Initial project"   # your first commit; managed updates need a clean checkout with it
-trx64mc-cli doctor                               # tools, caches, the pinned SDK's requirements, wiring, paths; changes nothing
-trx64mc-cli restore                              # the pinned SDK into .sdk/ (once; then offline)
-bash tools/lint.sh && bash tools/test.sh         # or: trx64mc-cli lint / trx64mc-cli test
-bash tools/build.sh                              # Vivado in your vivado-env image (trx64.toml [vivado] image), then the .cor
-bash tools/package.sh build/lynx/out/lynx.bit   # the .cor from an existing bitstream
-trx64mc-cli outdated                             # newer kit, SDK, the tools version; the pinned SDK's requirements
-```
+| What | Where | Run |
+|---|---|---|
+| The app: boot ROM check, the three cartridge formats, refusals, rotation, EEPROM saves (with a negative control) | `cores/lynx/app/tests/` | `bash ci/lint.sh core:lynx` |
+| Origin and licence of every imported file, no ROM in the repository | `tests/` | `python3 -m unittest discover -s tests -p 'test_*.py'` |
+| The machine alone with a boot program and a cartridge written here | `cores/lynx/sim/machine/` | `bash cores/lynx/sim/machine/run.sh` (GHDL) |
+| The picture path in three orientations | `cores/lynx/sim/frame/` | `bash cores/lynx/sim/frame/run.sh` (Icarus Verilog) |
+| The sound path with two clocks that drift | `cores/lynx/sim/audio/` | `bash cores/lynx/sim/audio/run.sh` (Verilator) |
+| The whole `layer2_lynx.v` with the real machine: picture, EEPROM, four voices, buttons, a second cartridge, eight controls that must fail | `cores/lynx/sim/l2/` | `bash cores/lynx/sim/l2/l2.sh` (Verilator, yosys with GHDL, 64tass; about 40 minutes) |
 
-`bash tools/build.sh` stages the project from `cores/lynx/stage.toml` with `tools/stage_core.py` (or runs your own `tools/build_core.sh`
-or `cores/lynx/build.tcl`). `bash tools/build.sh --stage-only` previews the stage without Vivado. `bash tools/test.sh` runs the C++ app
-tests of `cores/lynx/app/tests` against the SDK restored by `trx64mc-cli restore`; `bash tools/test.sh --require-sdk` fails without it.
+The results of the benches of 2026-12-25 are in `docs/evidence/`; the pipeline does not run the four simulations. `docs/plan.md` describes the design.
 
-Only the files `stage.toml` lists (and the core's own files `core.toml` names) are built. The other files of an imported component, its
-variants for example, are there for reference: editing one has no effect until a row of `stage.toml` maps it.
+## Changelog
 
-Building works before the first commit. `update` needs a git checkout with a committed HEAD and no uncommitted change.
+- **0.2.0**: for both FPGAs; SDK 0.9.0: `Reset` and `Restart Core` are the first two rows of F1, a new browser asks at the board. The first public version.
+- **0.1.0**: first test version, not published.
 
-## Troubleshooting
+## Build
 
-- `Missing SDK ... Run trx64mc-cli restore`: the SDK of `sdk.pin` is not in `.sdk/` yet. Restore once with the network, or
-  `trx64mc-cli restore --archive trx64-sdk-<version>.tar.gz` from a copy.
-- `Unable to find image` / `--pull=never`: build your Vivado image first (`trx64mc-cli setup vivado --dry-run` lists the steps).
-- `Missing or failing WNS`: timing failed; see `build/lynx/out/timing.rpt` and `vivado.log`.
-- A file `tests/test_project.py` (test_source_history, `bash tools/test.sh`) reports missing from `trx64.sources.toml`: restore it from
-  git, or stop tracking it with `trx64mc-cli detach ID`.
+`bash tools/build_local.sh lynx` builds the bitstream in your own Vivado image, `bash tools/pack_core.sh lynx` the `.cor`; [docs/upstream/](docs/upstream/) describes both, the pipeline and the two FPGA parts.
+The scripts and the gateware blocks come from `trx64mc-cli` (`trx64.sources.toml`), `trx64mc-cli update` renews them. The build stages the files `cores/lynx/stage.toml` lists.
 
-## Registry (optional)
+## Licence
 
-Publishing is off (`trx64.toml [registry] publish = false`). To list releases of this core in the TRX64 MultiCore registry, register
-as a maintainer with `trx64mc-cli register --dry-run` first, then `trx64mc-cli publish` after a release.
-
-## For coding agents
-
-Work in this repository only. Run `trx64mc-cli doctor --json` first and follow its `next_steps`; a FAILED `build` check means
-`bash tools/build.sh` has no flow. Build inputs are `cores/lynx/core.toml`,
-`cores/lynx/stage.toml` and the files they name. Never edit `trx64.sources.toml` or `sdk.pin` by hand (`trx64mc-cli update` owns
-them). Do not commit, push or create remote repositories unless the developer asks. Commands print JSON with `--json`
-(`status`, `checks`, `next_steps`; exit 0 ok or notice, 1 failed, 2 invalid input).
+GPL-3.0-or-later for the files written here ([LICENSE](LICENSE)). The machine's VHDL is under the GNU GPL as its authors published it (`cores/lynx/rtl/mister/COPYING`, [docs/licence-facts.md](docs/licence-facts.md)); other files
+keep the licence their folder names. [NOTICE](NOTICE) and [PROVENANCE.md](PROVENANCE.md) have the details.

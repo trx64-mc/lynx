@@ -1,10 +1,11 @@
 # The Atari Lynx core: MiSTer's Atari Lynx machine (VHDL) on HDMI and the A/V port, its own app, network and USB/SD through the base, no drive.
-# One flat table: the large-core build (tools/build.sh reads features, defs, rtl, vhdl2008, include_dirs, data_files), the pack
+# One flat table: the large-core build (tools/build_core.sh reads features, defs, rtl, vhdl2008, include_dirs, data_files), the pack
 # (tools/pack_core.sh reads name, version, short, icon, install_dir, install_stage).
 id           = "lynx"
 name         = "Atari Lynx"                 # the .cor manifest's name; app/desc.toml [core] name is the same text
 short        = "LYNX"
-version      = "0.1.0"
+version      = "0.2.0"
+parts        = ["t50", "t100"]
 experimental = true
 # the files the gateware reads besides this core's own: the rows of stage.toml (stage path = file of this repository; the build stages each
 # into build/lynx/stage/). Only the files stage.toml and this table name are built.

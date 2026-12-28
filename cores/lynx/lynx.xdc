@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Timing of the Lynx core's own clock (rtl/lynx_clk.v: the MMCM lynx_mmcm, 64 MHz from the host's 100 MHz cpu_clk). tools/large_core.tcl reads every *.xdc of the
+# Timing of the Lynx core's own clock (rtl/lynx_clk.v: the MMCM lynx_mmcm, 64 MHz from the host's 100 MHz cpu_clk). cores/lynx/build.tcl reads every *.xdc of the
 # core's folder after the host's. Vivado would derive the clock as related to cpu_clk (ratio 100 : 64) and time every path between the domains against the worst
 # edge pair. None of those paths is timed: the domains meet only where a synchroniser or a toggle stands, or where the data is quasi-static by construction:
 #   - the app's registers into the machine (lynx_cregs.v: the BIOS byte, the header word, the flush, the pad word, the EEPROM type, ROMSIZE): data set before a

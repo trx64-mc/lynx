@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2154   # the names come from the profile the script evaluates
 # Adapted from trx64-mc/core-example tests/coreapp/emu/core_round.sh at ab7db40: the core's own app alone in ue2emu - no host app, no host menu, no IPROG. The .cor's app boots as the firmware
 # (tools/emu_round_profile.py firmware: the bytes of the .cor's app record in the app's ELF, so the emulator has the link's symbols) on the machine of the core's
 # profile cores/<core>/app/ue2emu.toml (--core: the ID word, the registers, the hand-over page). The .cor lies on the USB stick at the hand-over's path, the

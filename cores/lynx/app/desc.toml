@@ -105,17 +105,7 @@ group = "input"
 values = ["Default", "Custom"]
 apply = "pad.set_map"
 
-# ---- tasks
-[[task]]
-label = "Reset"
-op = "machine.cold_reset"
-closes_menu = true
-
-[[task]]
-label = "Reload ROMs, reset"
-op = "machine.reload_roms"
-closes_menu = true
-
+# ---- tasks (Reset, the machine.cold_reset through the hooks init and release, and Restart Core are the base's first two rows of F1)
 [[task]]
 group = "input"
 label = "Map buttons, pad 1"

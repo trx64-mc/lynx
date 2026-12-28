@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The host test of the Lynx core's library (lib/lynx.cc), built with the host's C++ compiler against the pinned SDK's include/ and the driver table of app/gateware.toml
-// (`bash tools/test.sh`). A fake LibApi stands in for the base: the core's register window as an array, the DDR2 window, the file medium, the write-back service. No boot ROM or
+// (`bash ci/lint.sh core:lynx`). A fake LibApi stands in for the base: the core's register window as an array, the DDR2 window, the file medium, the write-back service. No boot ROM or
 // game of a third party is here: the check of the boot ROM is shown with a test pattern whose SHA-1 the test sets through lynx_boot_expect; the cartridges are made here.
 //   L1  the library registers: its operations, its states, the export corehooks at major 1, a base of another major is refused
 //   B1  S1: the boot ROM: wrong size and wrong content are refused (the message names the SHA-1 the machine expects, e4ed47fa...), nothing is loaded; the right one goes through

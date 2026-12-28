@@ -3,9 +3,30 @@
 name = "Atari Lynx"
 cores = ["lynx"]
 
+[releases]
+# this repository's own GitHub releases; a push to main makes a pre-release, a tag v<x.y.z> the full release
+repository = ""
+tag_prefix = ""
+keep_prereleases = 10
+publish_refs = ["main"]
+
 [vivado]
-host = "none"
+# a rented server builds the bitstreams (docs/upstream/runner-ephemeral.md)
+host = "ephemeral"
+runner_label = "trx64-vivado"
 image = "vivado-env:2024.1"
+# GitHub numeric user ids whose own pushes start Vivado without the approval of the environment `vivado`
+approvers = [682272]
+
+[sdk]
+# empty = the release sdk.pin names
+release = ""
 
 [registry]
-publish = false
+# a tag v<x.y.z> writes the core's registry entry and opens the pull request (docs/upstream/registry.md)
+publish = true
+repository = "trx64-mc/registry"
+maintainer = "Jondalar"
+state = "experimental"
+# whether the board's F5 Download lists the entry (hidden | test | stable): test while the core is in work
+listed = "test"

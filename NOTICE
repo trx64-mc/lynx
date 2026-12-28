@@ -9,6 +9,8 @@ Contains, with changes listed in PROVENANCE.md:
     cores/lynx/rtl/mister/COPYING). The machine's VHDL files have no header and name no version; the one header of that repository that
     names a version (AtariLynx.sv, the MiSTer top, not used here) says "version 2 ... or (at your option) any later version".
     docs/licence-facts.md has the facts. Its MiSTer framework, SDRAM and DDRAM controllers, PLL and savestate user interface are not here.
+  Because the machine's files specify no version number, section 9 of that licence lets a recipient choose any published version; this
+    repository uses the machine under version 3, together with its own files.
   The kit components under blocks/ keep the notices they were imported with (blocks/<group>/<name>/).
 
 The maintainer's decision of 2026-12-25 (TRX64U MultiCore T361 D2): a core under an open source licence (MIT, GPL 2, GPL 3, CERN) is released, and
