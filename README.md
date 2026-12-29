@@ -55,7 +55,7 @@ with the XC7A100T (F8 System of host 0.4.0 names the board's FPGA). On the card 
 ## State
 
 On a board (0.1.0, XC7A50T, 2026-12-25): Roadblasters and a diagnostic cartridge start, with sound; the inputs work.
-0.2.0 has the same machine on a newer SDK and is not tried on a board yet. The XC7A100T was never tried on a board.
+0.2.0 and 0.2.1 have the same machine on a newer SDK and are not tried on a board yet. The XC7A100T was never tried on a board.
 
 Known faults and limits:
 
@@ -78,6 +78,7 @@ The results of the benches of 2026-12-25 are in `docs/evidence/`; the pipeline d
 
 ## Changelog
 
+- **0.2.1**: SDK 0.10.0: the web page of the running core with the PIN of the host's page (host 0.4.0), one access key for the host and all cores, the MultiCore folder of host 0.4.0. The machine is unchanged.
 - **0.2.0**: for both FPGAs; SDK 0.9.0: `Reset` and `Restart Core` are the first two rows of F1, a new browser asks at the board. The first public version.
 - **0.1.0**: first test version, not published.
 
