@@ -1,7 +1,8 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- The Lynx machine (LynxTop of the source core, unchanged apart from change C1) as a module with plain vector ports for layer2_lynx.v: the source's
 -- entity has integer ports (pixel address, savestate number), which a Verilog parent cannot connect in every tool. Here the savestate, rewind, cheat,
--- turbo, fast forward and overlay inputs are tied off (T361 spec D1: no savestates, no rewind), and the ComLynx serial line is idle.
+-- turbo, fast forward and overlay inputs are tied off (T361 spec D1: no savestates, no rewind). ComLynx: nothing is plugged in, the machine hears what it
+-- sends (one open-collector wire: comm_rx is comm_tx, as MiSTer's top does it; T399 D2).
 -- Written for this core.
 library IEEE;
 use IEEE.std_logic_1164.all;
@@ -74,7 +75,7 @@ begin
       fastforward => '0', turbo => '0', speedselect => "00", fpsoverlay_on => '0',
       JoyUP => joy_up, JoyDown => joy_down, JoyLeft => joy_left, JoyRight => joy_right,
       Option1 => option1, Option2 => option2, KeyB => key_b, KeyA => key_a, KeyPause => key_pause,
-      comm_rx => '1', comm_tx => tx,
+      comm_rx => tx, comm_tx => tx,
       cart_cnt => cart_cnt, cart_iodir => cart_iodir, cart_iodat => cart_iodat, eep_en => eep_en, eep_do => eep_do,
       increaseSSHeaderCount => '0', save_state => '0', load_state => '0', savestate_number => 0, state_loaded => st_loaded,
       SAVE_out_Din => ss_din, SAVE_out_Dout => (others => '0'), SAVE_out_Adr => ss_adr, SAVE_out_rnw => ss_rnw,

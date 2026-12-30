@@ -127,6 +127,25 @@ eeprom  lda #$13
         jsr rd8
         sta $3f93
         sta $3f94               ; a marker: the sequence is done
+; ---- ComLynx (T399): nothing is plugged in, so the byte sent comes back. Timer 4 is the bit clock; the echo goes to $3F97, 0 when none came in time
+        lda #$01
+        sta $fd10               ; TIM4BKUP
+        lda #$18
+        sta $fd11               ; TIM4CTLA: count, reload, 1 MHz
+        lda #$0c
+        sta $fd8c               ; SERCTL: open collector, errors cleared
+        lda $fd8d               ; nothing is waiting in SERDAT
+        lda #$a5
+        sta $fd8d
+        ldy #0
+ser1    lda $fd8c
+        and #$40                ; RXRDY
+        bne ser2
+        dey
+        bne ser1
+        beq ser3                ; no echo: A = 0
+ser2    lda $fd8d
+ser3    sta $3f97
 here    lda $fcb0               ; the pad as the machine sees it, for the bench: JOYSTICK and SWITCHES to the last line of the picture ($3F95, $3F96)
         sta $3f95
         lda $fcb1

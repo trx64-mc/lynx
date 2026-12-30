@@ -18,6 +18,8 @@ def expect():
                 i = 15
             if y == 101 and 10 <= x < 14:
                 i = 0               # JOYSTICK and SWITCHES (the loop at the end of prog.s): no button pressed
+            if y == 101 and 14 <= x < 16:
+                i = 0xA if x == 14 else 0x5     # the ComLynx echo of $A5
             red, green, blue = (i * 5) & 15, i, 15 - i
             f.append((red << 8) | (green << 4) | blue)
     return f

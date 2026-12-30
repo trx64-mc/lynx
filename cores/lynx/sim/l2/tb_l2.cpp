@@ -310,8 +310,8 @@ static int pidx(const Pic &p, int x, int y)
 {
     int i = ((x / 8) + (y / 8)) & 15;
     if (p.variant) i = (i ^ 15) & 15;
-    if (y == 101 && x < 14) {
-        const uint8_t bytes[7] = { p.eep[0], p.eep[1], p.eep[2], p.eep[3], p.marker, p.joy, p.sw };
+    if (y == 101 && x < 16) {
+        const uint8_t bytes[8] = { p.eep[0], p.eep[1], p.eep[2], p.eep[3], p.marker, p.joy, p.sw, 0xA5 };   // the last: the ComLynx echo (T399)
         const uint8_t b = bytes[x / 2];
         i = (x & 1) ? (b & 15) : (b >> 4);
     }

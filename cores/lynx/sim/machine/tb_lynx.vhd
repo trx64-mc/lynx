@@ -61,7 +61,7 @@ begin
             fastforward => '0', turbo => '0', speedselect => "00", fpsoverlay_on => '0',
             JoyUP => PAD_UP, JoyDown => '0', JoyLeft => '0', JoyRight => '0', Option1 => '0', Option2 => '0',
             KeyB => '0', KeyA => '0', KeyPause => '0',
-            comm_rx => '1', comm_tx => comm_tx,
+            comm_rx => comm_tx, comm_tx => comm_tx,
             increaseSSHeaderCount => '0', save_state => '0', load_state => '0', savestate_number => 0, state_loaded => state_loaded,
             SAVE_out_Din => ss_din, SAVE_out_Dout => (others => '0'), SAVE_out_Adr => ss_adr, SAVE_out_rnw => ss_rnw,
             SAVE_out_ena => ss_ena, SAVE_out_be => ss_be, SAVE_out_done => '0',
