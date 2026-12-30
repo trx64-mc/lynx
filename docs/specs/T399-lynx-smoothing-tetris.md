@@ -1,11 +1,11 @@
 # T399 — The Lynx picture with Smoothing is sharp, and two faults that can keep a game from starting are gone
 
-**Status:** PROPOSED (2026-12-30).
+**Status:** PROPOSED (2026-12-30). Architect: PASS with notes, worked in. D2 and D3 are built, D1 waits for Alex.
 **Repo:** this one (trx64-mc/lynx): `cores/lynx/` (gateware, app library, benches). Nothing in the SDK or in the MultiCore host.
 **Number:** T399 (registry: `TODO.md` of TRX64U-MultiCore).
 **Origin:** issue Jondalar/TRX64U-MultiCore#561, from #536. Elrondo46: "Can you adjust a form of smoothing more clear, the smoothing is very hard blurry."
 "Tetris does not start" (board, 2026-12-25, T361: Roadblasters and the diagnostic cartridge start, Tetris does not).
-**Depends on:** D1 needs Alex's answer before it is built.
+**Depends on:** D1 needs Alex's answers before it is built (the two open questions in §3).
 **Milestone:** M3.
 
 ---
@@ -42,34 +42,39 @@ data pin at 1 (no wait loop on the core's side); rotation does not touch the sta
 | S2 | P1 | With Smoothing Off the picture is what it was. | the nearest cases of the same run | by hand, container |
 | S3 | P1 | The bitstreams (50T and 100T) keep WNS >= 0 and the DSP and block RAM counts. | Vivado report | builder (coordinator) |
 | S4 | P1 | On HDMI the Lynx's letters are sharp with Smoothing On. | board, photo Off and On | tester / Alex |
-| S5 | P2 | The test cartridge sends one byte on SERDAT and reads the same byte with RXRDY set; the result is drawn in the picture. | `cores/lynx/sim/machine/prog.s` extended, `sim/l2` (has `lynx_wrap`), reference picture | container |
+| S5 | P2 | The test cartridge sends one byte on SERDAT, waits for RXRDY with a timeout, reads the same byte and draws it in the last line of the picture (pixels 14, 15; no echo = 0). | `cores/lynx/sim/machine/prog.s` (shared by both benches; 56 of its 512 bytes were free), `sim/machine/tb_lynx.vhd` (`comm_rx => comm_tx`) with the reference `sim/machine/check.py` `expect()`; `sim/l2` (has `lynx_wrap`) with the reference `sim/l2/tb_l2.cpp` `pidx()` | container |
 | S6 | P3 | A `.lnx` with page size 1024 and 40 KB of data: the header word stays 1024, the window holds 256 KB (the data repeated, as today). A 160 KB bank still becomes 256 KB; page size 0 still comes from the file's length. | `app/tests/test_lynx.cc` | app test |
 | S7 | P4 | Tetris starts. | board, the person's own file | tester / Alex |
 
 ## §3 Decision
 
 - **D1 Sharp smoothing (open, Alex: it changes what `Smoothing: On` shows on the Lynx today).**
-  Recommended: the Lynx's own copy of the pixel layer, `cores/lynx/rtl/pix_layer.v` (the vc20 variant, `stage.toml` row `host/pix_layer.v` pointed
-  at it, PROVENANCE line). The two blend weights (0..1023) are steepened around the middle before they are used:
-  `q' = clamp((q - 512) * g + 512, 0, 1023)`, `g` per axis from the divider's step `qS = 1024 * W / OW`: `g = 4` for `qS <= 170` (6 times and
-  more), `g = 2` for `qS <= 341` (3 times and more), else 1 (= today). A shift and a clamp, in front of the registers `qq[1]` and `vwt`; no DSP, no
-  block RAM. Same switch, same row, no app and no SDK change; the sampling position does not move. 10 times: a ramp of 2.5 screen pixels, 7 times:
-  1.75.
+  Recommended: the Lynx's own copy of the pixel layer, `cores/lynx/rtl/pix_layer.v` (`stage.toml` row `host/pix_layer.v` pointed at it; not added
+  to `rtl` in `core.toml`). The two blend weights (10 bits) are steepened before they are used, and the ramp lies at the END of the source pixel
+  (a ramp around the middle would move every edge by half a Lynx pixel). `g` per axis from the divider's step `qS = 1024 * W / OW`, held in a
+  register set once a frame: `g = 4` for `qS <= 170` (6 times and more), `g = 2` for `qS <= 341` (3 times and more), else 1 (= today).
+  `g = 4`: `q' = (q[9:8] == 3) ? {q[7:0], 2'b00} : 0`. `g = 2`: `q' = q[9] ? {q[8:0], 1'b0} : 0`. No adder, no clamp, no DSP, no block RAM, in
+  front of the registers `qq[1]` and `vwt`. Same switch, same row, no app and no SDK change. 10 times: a ramp of 2.5 screen pixels, 7 times: 1.75.
+  The positions read stay as they are; what shows of a source pixel changes: it stays flat over the first three quarters (half) of its width.
+  PROVENANCE names for the copy: its path (`blocks/host-platform/large-core-host/variants/vc20/pix_layer.v`), the release kit-0.1.0, commit
+  082106aa, the sha256 and the change.
   Lost: a third value `Sharp` of the base's `Smoothing` row - generic for all cores, but base UI, app and host gateware (SDK and MultiCore) for
   one core's wish. Lost: the frame writer doubling or tripling the picture and the host smoothing that - core only, but Integer scaling gets
   coarser steps (480 x 306 fits 720p only twice). Lost: application only - no register of the pixel layer changes the weights, and scaling on the
   RISC-V CPU is too slow for 50 to 79 frames a second.
+  **Open beside it (Alex):** only the Lynx, or the Game Boy too (same `pix_layer.v`)? For both, the change belongs in the foundation
+  (trx64-mc/sdk-foundation), not in this repository.
 - **D2 ComLynx loopback:** `lynx_wrap.vhd`: `comm_rx => tx`. Nothing else is on the wire (ComLynx to another device stays out, T361 §4). Its header
   comment and `docs/plan.md` where they say "idle" are corrected.
 - **D3 Page size from the header:** `load_begin`: for a `.lnx` with page size > 0 the bank is the header's (rounded up to the four sizes), not cut to
   the file. `load_finish` fills the window up to it as today. Page size 0: the file's length, as today. Application only.
 
-D2 and D3 do not wait for D1. D1 and D2 are gateware (new bitstreams), D3 is the app; one new core version for all.
+D2 and D3 are one version (0.2.2). D1 goes in if it is answered before the bitstream build, otherwise into the next version.
 
 ## §4 Out
 
 - ComLynx between two machines.
-- The other cores' smoothing (Game Boy and others have the same plain bilinear).
+- The other cores' smoothing (they have the same plain bilinear), unless the open question of D1 is answered with the foundation.
 - Page size for headerless `.lyx` files (stays the guess of the source core).
 - Two-bank cartridges and AUDIN bank switching (as before).
 
