@@ -84,4 +84,6 @@ garbage) and any message of the menu, and whether the same file runs in Handy or
 
 ## §5 Decisions taken while building
 
-(none yet)
+- 2026-12-30: D2 (`6d98ccd`) and D3 (`178a5a6`) are built as version 0.2.2 (`de556e4`). D1 waits for Alex's two questions.
+- S5: the machine bench passes with `run.sh 12000000 11`: frames 6 to 10 equal the reference with the echo `$A5`, 59.90 Hz. The layer2 bench was green up to the joystick checks on the Mac and was stopped there; the pipeline runs it whole
+  (run 52854169375, with S6 and the app build).
