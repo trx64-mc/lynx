@@ -209,6 +209,17 @@ int main()
     fput("/usb0/games/b.lnx", img, n);
     CHECK(call_path("lynx.load", "/usb0/games/b.lnx", msg, sizeof msg) == OPE_OK && romw[2].data == 0x0400);
     CHECK(memcmp(dwin, img, n) == 0 && memcmp(dwin + 64 + 160 * 1024, img + 64, 96 * 1024) == 0);
+    // a file shorter than its bank keeps the header's page size (T399): 40 KB with 1024 bytes a page is a bank of 256 KB, the image repeated to it
+    reset_media();
+    n = make_lnx(img, 40 * 1024, 0x0400, 0, 0, 0);
+    fput("/usb0/games/s.lnx", img, n);
+    CHECK(call_path("lynx.load", "/usb0/games/s.lnx", msg, sizeof msg) == OPE_OK && romw[2].data == 0x0400);
+    CHECK(memcmp(dwin + 64 + 40 * 1024, img + 64, 40 * 1024) == 0 && memcmp(dwin + 64 + 240 * 1024, img + 64, 16 * 1024) == 0);
+    // without a page size the bank comes from the file's length
+    reset_media();
+    n = make_lnx(img, 100 * 1024, 0, 0, 0, 0);
+    fput("/usb0/games/n.lnx", img, n);
+    CHECK(call_path("lynx.load", "/usb0/games/n.lnx", msg, sizeof msg) == OPE_OK && romw[2].data == 0x0200);
     // refused: two banks, too large, missing
     reset_media();
     n = make_lnx(img, 64 * 1024, 0x0100, 0x0100, 0, 0);

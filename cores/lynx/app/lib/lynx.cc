@@ -288,8 +288,8 @@ int load_begin(const char *path, OpOut &o)
         if (size < HDR + 256 || size - HDR > ROM_MAX || b0 > ROM_MAX) { g_api->fs->close(f); return fail(o, "Not supported: a cartridge larger than 512 KB (the machine core reads 512 KB at most)"); }
         j.data_len = (uint32_t)size - HDR;
         j.total = (uint32_t)size;
-        uint32_t bank = b0 ? b0 : j.data_len;
-        if (bank > j.data_len) bank = j.data_len;               // a header that names more than the file holds
+        // the bank is the header's (256 pages of the header's page size), also when the file holds less: the page size is how the machine addresses the blocks
+        const uint32_t bank = b0 ? b0 : j.data_len;
         uint32_t r = 64u << 10;
         while (r < bank && r < ROM_MAX) r <<= 1;
         j.bank = r;
