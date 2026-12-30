@@ -24,8 +24,8 @@
   up to 64 / 128 / 256 / 512 KB and writes that back into the header word. Example: page size 1024 (256 KB bank), file 40 KB -> the machine is told
   256 bytes a page: block 1 is read from offset 256 instead of 1024, and the counter wraps at 256. The source core takes the header's value
   unchanged (`header.vhd`), as does Handy (`cart.cpp`, the rest of the bank stays 0xFF). cc65 writes page size 1024 by default (`cfg/lynx.cfg`)
-  and does not pad the file, so small homebrew is hit.
-- **P4 Which of this is Tetris: not known.** No official Lynx Tetris exists; the file on the board is a homebrew or something else. P2 and P3 are
+  and does not pad the file, so small homebrew is hit (by reading; `tools/homebrew.sh`'s samples were not run against it).
+- **P4 Which of this is Tetris: not known.** As far as a web search shows there is no official Lynx Tetris; the file on the board is a homebrew or something else. P2 and P3 are
   faults proven by reading the code; that either one is why this file does not start is **a guess**. P2 is the likelier one if it is T-Tris
   (two players over ComLynx) and the file is a full-size dump; P3 if the file is at most half of the bank its header
   names. Also possible and not examined by any test: a headerless `.lyx` / `.o` (page size guessed from the file size, the same guess as the
