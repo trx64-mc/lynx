@@ -57,6 +57,7 @@ read_verilog [list top.v vic_scaler.v pal_ram.v hdmi_out.v hdmi_timing.v mode_re
   con_ring.v pktport_host.v app_i2c.v overlay.v usb_phy.v $common/iec_bus.v \
   cart_fill.v $common/trx_io.v $common/trx_sys.v $common/dma_win.v pix_layer.v av_rgb.v c64_text.v $common/trx_engine.v \
   $common/drv_dbg.v app_input.v rv_dbg.v bling_io.v case_leds.v reu_ddr_map.v dfx_decouple.v]
+read_verilog spdif_out.v   ;# optical S/PDIF (T385)
 read_vhdl -library work $gvhdl
 # the A/V port's encoder, which av_rgb.v instantiates
 read_verilog [list $common/av_port.v]

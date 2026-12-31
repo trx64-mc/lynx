@@ -1000,10 +1000,10 @@ mode = "100644"
 
 [[source]]
 id = "host-platform/gideon-io-misc"
-release = "kit-0.1.0"
+release = "kit-0.3.0"
 repository = "trx64-mc/sdk-foundation"
-commit = "082106aa073d8b38099ebea94d0d2959673d7310"
-archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+commit = "1d023ea6b5ddbeea1caef5dc7848417640cc5408"
+archive_sha256 = "4d0b46a81964ec16662542052baccdb208833535a6d7381b4d705bb99bcf07f5"
 
 [[source.file]]
 from = "blocks/host-platform/gideon-io-misc/itu.vhd"
@@ -1062,7 +1062,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/gideon-io-misc/slip_encoder.vhd"
 to = "blocks/host-platform/gideon-io-misc/slip_encoder.vhd"
-sha256 = "b2bcbf0f5d6772410ec92d6e72437676ac4eea2edb5ecf639060794035ed4558"
+sha256 = "18046f7517ccbda3493424c7121caa2e9e85283cfc5a6e9c4346e25f289e7354"
 mode = "100644"
 
 [[source.file]]
@@ -1497,10 +1497,10 @@ mode = "100644"
 
 [[source]]
 id = "host-platform/large-core-host"
-release = "kit-0.1.0"
+release = "kit-0.3.0"
 repository = "trx64-mc/sdk-foundation"
-commit = "082106aa073d8b38099ebea94d0d2959673d7310"
-archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+commit = "1d023ea6b5ddbeea1caef5dc7848417640cc5408"
+archive_sha256 = "4d0b46a81964ec16662542052baccdb208833535a6d7381b4d705bb99bcf07f5"
 
 [[source.file]]
 from = "blocks/host-platform/large-core-host/app_i2c.v"
@@ -1583,7 +1583,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/case_leds.v"
 to = "blocks/host-platform/large-core-host/case_leds.v"
-sha256 = "22b0d1a93de85f2e23c0b3e5617790cb25cb42dea46575e161fecc7cbcebccba"
+sha256 = "0b0425d1bc0562eacde81e8eb9735107d1248367fc6bb1c08b8b20ba3a3e55fd"
 mode = "100644"
 
 [[source.file]]
@@ -1655,7 +1655,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/gideon_vhdl.tcl"
 to = "blocks/host-platform/large-core-host/gideon_vhdl.tcl"
-sha256 = "1ca451ab716e70bf6e4eb12950078b73813c9c943f1ca4734cfebf3d3ea60134"
+sha256 = "48697225a4e34d39707276ea17f96134d228fd77c526dd8ac34a8754a44f85d2"
 mode = "100644"
 
 [[source.file]]
@@ -1751,7 +1751,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/hdmi_timing.v"
 to = "blocks/host-platform/large-core-host/hdmi_timing.v"
-sha256 = "7bdb192f5dec5bb8cb38058025882dc7401ad9b7c56e7805ee54a7b101ed190a"
+sha256 = "302fa82c93c444c3000c228e81962f7155dd98fc8007764cfbe1db2478eb9fe6"
 mode = "100644"
 
 [[source.file]]
@@ -1961,7 +1961,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/pins.xdc"
 to = "blocks/host-platform/large-core-host/pins.xdc"
-sha256 = "4285a41fb9db6ab860be263191ba739110a3cf20e22a16496595c2aa7957632f"
+sha256 = "b34680f478ae435e68957f747a94840ef4f567172cd5bf3943511a6bf2736a2f"
 mode = "100644"
 
 [[source.file]]
@@ -2033,7 +2033,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/top.v"
 to = "blocks/host-platform/large-core-host/top.v"
-sha256 = "7983db46ccc672d25d2743ef99b6286d875d0796cb9b8fc88266bb6877d29c2c"
+sha256 = "89b573741b513cce79ee6e98133d6a60a0144e10ea7100900d777b9617c29051"
 mode = "100644"
 
 [[source.file]]
@@ -2063,7 +2063,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/ultimate_sys.vhd"
 to = "blocks/host-platform/large-core-host/ultimate_sys.vhd"
-sha256 = "677c80f22174fa511322cb6657d806756ef0dd869930b0fef79963c00bd35a57"
+sha256 = "159a543b3f880d6a9dfd8da955e8804a45b7795d31305b61f01d572726742609"
 mode = "100644"
 
 [[source.file]]
@@ -2099,7 +2099,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/amiga/hdmi_timing.v"
 to = "blocks/host-platform/large-core-host/variants/amiga/hdmi_timing.v"
-sha256 = "b15218f894cd6cecf01ab3fe2d600c2a5621813642a0220804287007713a41b8"
+sha256 = "4a7108cbf38e9d02a80a4ad303473fda25ef980e92ea6846c6639482a0bc0b53"
 mode = "100644"
 
 [[source.file]]
@@ -2123,7 +2123,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/amiga/top.v"
 to = "blocks/host-platform/large-core-host/variants/amiga/top.v"
-sha256 = "ed5982f134eebf64daf7101406df5ee8dde78bbbf163490cd695c5e320bac4e8"
+sha256 = "f1415ee65c79db1a848ab88d6884cb4dfb0ffdf97094f75e2243b1777eb670a3"
 mode = "100644"
 
 [[source.file]]
@@ -2135,7 +2135,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/amiga1200/top.v"
 to = "blocks/host-platform/large-core-host/variants/amiga1200/top.v"
-sha256 = "9826911a2ad15dd76c4f0e2294c747c3ddd3b73c5b123570a40cb70a70b422f1"
+sha256 = "44aaecd4b94c576dbebcfe4831d7c9ce3fabc603cb1241de41d0a94e026406e3"
 mode = "100644"
 
 [[source.file]]
@@ -2147,7 +2147,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/c128-fork/top.v"
 to = "blocks/host-platform/large-core-host/variants/c128-fork/top.v"
-sha256 = "504793c0dc85f472731eeda93d32c8bcd0d500f7bcabc60278d463a034d36d67"
+sha256 = "048f69d8423775b4c30371f5ee2f946095b19744716f31af7c544ef779bab36a"
 mode = "100644"
 
 [[source.file]]
@@ -2201,7 +2201,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/c128/hdmi_timing.v"
 to = "blocks/host-platform/large-core-host/variants/c128/hdmi_timing.v"
-sha256 = "883a372ee6005c1feac436998c75343a9e0186fe631a0dfb148c073cdde265f7"
+sha256 = "78ea62cb540140aca16525dfa4c25b06fc7d903c40968de73720615b8d069316"
 mode = "100644"
 
 [[source.file]]
@@ -2225,13 +2225,13 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/c128/top.v"
 to = "blocks/host-platform/large-core-host/variants/c128/top.v"
-sha256 = "fc22d24e439430f9151b2237c33f2d72d0764c6afc6b1e0366b77cd3f60e3d9f"
+sha256 = "e7d2a4cfe7f8548794b2fa6639818dda6473e6df0fbbf4ec154dc4cbdaf689b8"
 mode = "100644"
 
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/c128/ultimate_sys.vhd"
 to = "blocks/host-platform/large-core-host/variants/c128/ultimate_sys.vhd"
-sha256 = "5d922d3286f31f95b42823edf09fa51e50d7d66d5769f6a06d67d7e2a5c055d0"
+sha256 = "add95b4e3dff7f5f06f9b4f446d7fa61b04c965274b720b01dfa3cc9cba51cef"
 mode = "100644"
 
 [[source.file]]
@@ -2255,7 +2255,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/c264/top.v"
 to = "blocks/host-platform/large-core-host/variants/c264/top.v"
-sha256 = "66f793fc740f0b8457fb68abcb1bd583527dcf92c7c34c9045a02ad34085bd51"
+sha256 = "08b130990ca0df1ca78335634f3e95034f16f2a87022faed0eba58dc49cb80d3"
 mode = "100644"
 
 [[source.file]]
@@ -2267,7 +2267,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/c64scpu-fork/top.v"
 to = "blocks/host-platform/large-core-host/variants/c64scpu-fork/top.v"
-sha256 = "0775d7671613c5900ec7849d2c38184683902d7d57a933758e27f3d858961605"
+sha256 = "55d9237238441127f8f9624080f6d80a1045c6283f961eff78b9607b9683bf1a"
 mode = "100644"
 
 [[source.file]]
@@ -2297,7 +2297,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/c64scpu/hdmi_timing.v"
 to = "blocks/host-platform/large-core-host/variants/c64scpu/hdmi_timing.v"
-sha256 = "bc8f99bdd4b6827501ea736d47e7e253c3ef16def5ce29fdda4018731b233d2a"
+sha256 = "12270377aee1deafe4d327f8b8c4a9fa47cf4ae8d2a1b3f5056c4cdcd80a081c"
 mode = "100644"
 
 [[source.file]]
@@ -2315,7 +2315,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/c64scpu/top.v"
 to = "blocks/host-platform/large-core-host/variants/c64scpu/top.v"
-sha256 = "46ff8c2b697ed0979e3ba22de1d2a5ac84037b2b299b0aa60c2cb378d4f0eb7b"
+sha256 = "5db8c2f7f557c8e82988570433ef240218f32ad251fb5e10e03e6ecd916bcf13"
 mode = "100644"
 
 [[source.file]]
@@ -2333,7 +2333,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/core-example/gideon_vhdl.tcl"
 to = "blocks/host-platform/large-core-host/variants/core-example/gideon_vhdl.tcl"
-sha256 = "e1d37b8859406196e7bd40346ecf839075610d718a3361a78298e0c1880371f8"
+sha256 = "94d68d26f5bf98cb46c49620b20eba0d1a9ccc8ee209b7153e22ce93346adae3"
 mode = "100644"
 
 [[source.file]]
@@ -2345,13 +2345,13 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/core-example/pins.xdc"
 to = "blocks/host-platform/large-core-host/variants/core-example/pins.xdc"
-sha256 = "dca332fd23b69a6cc45dde7bcf1abf54644928933599ce42b6c80a15b9985418"
+sha256 = "62136946c8ba98490995416704bc072d80c940dfeb8b0ab68c9c0e74d225cf9c"
 mode = "100644"
 
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/core-example/top.v"
 to = "blocks/host-platform/large-core-host/variants/core-example/top.v"
-sha256 = "e807d765d3a40cb5eb137320d13be0f3dce165dcccdcd05340581c3abd332b8c"
+sha256 = "7d18d0715fba45d0fad1fa44dfca4342def0ad4ba76717a1f3b5df2e4096d659"
 mode = "100644"
 
 [[source.file]]
@@ -2375,13 +2375,13 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/cpc/top.v"
 to = "blocks/host-platform/large-core-host/variants/cpc/top.v"
-sha256 = "8586256e00b1885b097ad91810f671b13ec0b097263f7717e37507e8cc34e085"
+sha256 = "ccb6bdddf01b84bc232e7cee126a06ac4b5e0fdc03ba76f1b6880ccab3d6cb61"
 mode = "100644"
 
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/diag-fork/top.v"
 to = "blocks/host-platform/large-core-host/variants/diag-fork/top.v"
-sha256 = "753cc6b5c630364fde95ad1437265b240c60e2aafa58f12944c38c54b2afefd6"
+sha256 = "df5132e053601c18f856ea24459a87403514b35d515016f8fa97c41e6ad722a4"
 mode = "100644"
 
 [[source.file]]
@@ -2423,7 +2423,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/diag/pins.xdc"
 to = "blocks/host-platform/large-core-host/variants/diag/pins.xdc"
-sha256 = "7fd4945a23733599e1a12af0371a37cf8c01a01fbef3b32ed3619415a5d8b717"
+sha256 = "dacb9a25f60c8b1b0ebb1114d8b0fb9f5512c24cd2688633a42856acae05bc9e"
 mode = "100644"
 
 [[source.file]]
@@ -2447,7 +2447,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/host/gideon_vhdl.tcl"
 to = "blocks/host-platform/large-core-host/variants/host/gideon_vhdl.tcl"
-sha256 = "52a7aeb9f1face2518dd77f15990f1cf371d9d08f8d333cfc1ce2da615eb211a"
+sha256 = "7eac02283f4f4b36f676cfca53f4162d9cbadf65e1f3c536068aba09af805c8a"
 mode = "100644"
 
 [[source.file]]
@@ -2459,7 +2459,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/host/pins.xdc"
 to = "blocks/host-platform/large-core-host/variants/host/pins.xdc"
-sha256 = "801591d04d2c42d139970500060289f7cfbe41a98478a50c3281a6f80b5843c4"
+sha256 = "02d69f7dbf1b1b96093db4307a02d38e6f3b9b880ee9f4a6c2e297622f99265e"
 mode = "100644"
 
 [[source.file]]
@@ -2483,13 +2483,13 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/host/top.v"
 to = "blocks/host-platform/large-core-host/variants/host/top.v"
-sha256 = "e6d3c2d4191eba67334a2b42b73544323dac05d55242cf1a3d304cc8e47644d6"
+sha256 = "1b0eaac2a72f080af4406dc19f65010bb72175dc2502027ca99e921045b339b6"
 mode = "100644"
 
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/host/ultimate_sys.vhd"
 to = "blocks/host-platform/large-core-host/variants/host/ultimate_sys.vhd"
-sha256 = "5dde9ed21e156ef7d20d9e604132605ef047feeb602b29a7e1bd80be9eb416a6"
+sha256 = "f4f98cf5f49fe282ee92e601c677f4569c32479dbf98ac6b528376a6bf1ba990"
 mode = "100644"
 
 [[source.file]]
@@ -2513,7 +2513,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/neogeo/hdmi_timing.v"
 to = "blocks/host-platform/large-core-host/variants/neogeo/hdmi_timing.v"
-sha256 = "b8718614b240d322b7938e0067f6fbdbe1162b14d4039f5eabe8894f0459ed1a"
+sha256 = "875949f83c56a234127a716a55e78b9c5970baf4cf4f899bf5e077ded31813df"
 mode = "100644"
 
 [[source.file]]
@@ -2525,7 +2525,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/neogeo/top.v"
 to = "blocks/host-platform/large-core-host/variants/neogeo/top.v"
-sha256 = "f583970e480635b52f1e38006975d6936a14c686d69f223f0901694fb8a87261"
+sha256 = "5a75bf5fd4cd35d16ec9ed1b472b3ee70c36040701541573710cdde2c9ea1ca9"
 mode = "100644"
 
 [[source.file]]
@@ -2537,7 +2537,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/neogeo/ultimate_sys.vhd"
 to = "blocks/host-platform/large-core-host/variants/neogeo/ultimate_sys.vhd"
-sha256 = "356f0a7d2f0a4264b3a61fc2fc477959b4881263261af1d3b412871a1bc2054b"
+sha256 = "5c74f9c44bab5564fa6df9c162c4d667caa7a3b9dfba4a0f15fab1d0e9808f2d"
 mode = "100644"
 
 [[source.file]]
@@ -2567,7 +2567,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/nes/top.v"
 to = "blocks/host-platform/large-core-host/variants/nes/top.v"
-sha256 = "b637d58ed3de5e945157a47b83924c98da334401a7c35adbacceb1742362a4d0"
+sha256 = "3168da1d46d672027683b6338af3a22c7d6472f3e11378844b8f07fd1aa0b879"
 mode = "100644"
 
 [[source.file]]
@@ -2591,7 +2591,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/pet/top.v"
 to = "blocks/host-platform/large-core-host/variants/pet/top.v"
-sha256 = "df034f1cfa4f7d2bfcc0d7730fef8cef79e3eef460858d29faa97d15e6ead088"
+sha256 = "8284dd60e4860d58ca62c8b2fc09e837e8bbd20db2ae6015eacdf351cf6e16f3"
 mode = "100644"
 
 [[source.file]]
@@ -2633,7 +2633,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/vc20/pins.xdc"
 to = "blocks/host-platform/large-core-host/variants/vc20/pins.xdc"
-sha256 = "50dea283b4d479bfbbf456d071ac2016769cfe943eaabc34762cd800128ff8ad"
+sha256 = "4ae401413e104bb2d00c1d8b59d900b453ff9f7526eb9d7c62fc831fc4448ad3"
 mode = "100644"
 
 [[source.file]]
@@ -2645,13 +2645,13 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/vc20/top.v"
 to = "blocks/host-platform/large-core-host/variants/vc20/top.v"
-sha256 = "8b361fdf07cf335167ec2e1f3dd1cedfb53c7de87e46dff620edcc426cd8a5a5"
+sha256 = "411083b204eba4dd7e0e5e4f99502bcfc498e4ee26d3893c818b417560513730"
 mode = "100644"
 
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/vc20/ultimate_sys.vhd"
 to = "blocks/host-platform/large-core-host/variants/vc20/ultimate_sys.vhd"
-sha256 = "43380e56b911916565e543db44f75e22909a20b300cd8122bbf55dd8ec94d066"
+sha256 = "d3ce8cb6cde01109097c2ba6f404ab4e80df741fe89498840e2fec2795661d4e"
 mode = "100644"
 
 [[source.file]]
@@ -2675,7 +2675,7 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/zx/top.v"
 to = "blocks/host-platform/large-core-host/variants/zx/top.v"
-sha256 = "4f3cf5a530b4db6571879f459ceab66ece7f554b54a664d9b49bc3991a851824"
+sha256 = "dff4c32400b585097da9172a2b510b3f6be11e8cf7332a6d37cda537e7a8ab14"
 mode = "100644"
 
 [[source.file]]
@@ -2699,13 +2699,19 @@ mode = "100644"
 [[source.file]]
 from = "blocks/host-platform/large-core-host/variants/zxnext/top.v"
 to = "blocks/host-platform/large-core-host/variants/zxnext/top.v"
-sha256 = "27bac871b573a35740dc9dd6276cc315698176760561099cfe4c85043c408de0"
+sha256 = "75584542dae8ea0fa28f413a00f826a859d0c3b879ca2bb3f6fbb6e2ee02a60c"
 mode = "100644"
 
 [[source.file]]
 from = "blocks/host-platform/large-core-host/vic_scaler.v"
 to = "blocks/host-platform/large-core-host/vic_scaler.v"
 sha256 = "256ffaa8d4cd613d603e058316ab82eb42959f03ff75958f09a402f026e28e6e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/spdif_out.v"
+to = "blocks/host-platform/large-core-host/spdif_out.v"
+sha256 = "7d5ccc5606918a7523be9db16a9683c6d4851e7f91ad6ae071f60463d85fb50d"
 mode = "100644"
 
 [[source]]
@@ -2811,10 +2817,10 @@ mode = "100644"
 
 [[source]]
 id = "repo/stage"
-release = "stage-1.1.0"
+release = "stage-1.2.0"
 repository = "trx64-mc/sdk-foundation"
-commit = "f9c56b742ea44a63f2a5e5a225e1f5e54b007f42"
-archive_sha256 = "d4bc7417ee9f42eb86d2dd2691f42c1ceaa21b3cfa7f7c81b4b2ac1ccb0cd0b3"
+commit = "68dae77f794a6ead3744856b98307e12728b29f4"
+archive_sha256 = "ce1497f634e5a31a18b56cac1ce9b4a9fe0318a41426478da0b82dc21d903190"
 
 [[source.file]]
 from = "blocks/repo/stage/tools/LICENSE-stage.txt"
@@ -2831,7 +2837,7 @@ mode = "100755"
 [[source.file]]
 from = "blocks/repo/stage/tools/build_core.tcl"
 to = "tools/build_core.tcl"
-sha256 = "b53b8f141195e9f0ff403defa9394261d2a7386155c2495e277415ef78f2c819"
+sha256 = "add2a5c19f030384b63b4803819c67ad89d4fe3e01415197670fb9b71a40d240"
 mode = "100644"
 
 [[source.file]]
