@@ -53,6 +53,9 @@ names = ["lynxboot.img", "lynxboot.bin", "lynx.bin"]
 sizes = [512]
 required = true
 put_op = "lynx.put_boot"
+sha1 = [
+    "e4ed47fae31693e016b081c6bda48da5b70d7ccb lynxboot",
+]
 
 # ---- settings
 # the turn of the picture and of the cross: Auto takes the cartridge's header (.lnx byte 58: none, left, right)
