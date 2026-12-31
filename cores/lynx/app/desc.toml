@@ -172,3 +172,29 @@ per_pad = true
 regs = [0x1014, 0]            # lynx.pad (the pad section takes numbers, not names)
 buttons = ["Up", "Down", "Left", "Right", "A", "B", "Option 1", "Option 2", "Pause"]
 default = ["up", "down", "left", "right", "face_right", "face_bottom", "select", "start", "r"]
+
+# ---- what the web page and a terminal see (T389 D10, D11; api.md 10.2, 10.3)
+[[panel]]
+title = "CARTRIDGE"
+rows = [
+  { label = "Cartridge", state = "lynx.cartridge" },
+  { label = "EEPROM", state = "lynx.eeprom" },
+]
+
+[[panel]]
+title = "MACHINE"
+rows = [
+  { label = "Video system", setting = "Video system" },
+  { label = "Rotation", setting = "Rotation" },
+]
+
+[[command]]
+op = "lynx.load"
+title = "Play a cartridge"
+help = "Loads a .lnx, .lyx or .o file and starts it."
+
+[[command]]
+op = "lynx.save"
+title = "Save the picture"
+help = "Writes the picture of the machine into a BMP file in the core's folder."
+word = "/shot"
