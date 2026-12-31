@@ -5,6 +5,20 @@ The machine is the VHDL of [MiSTer's Atari Lynx core](https://github.com/MiSTer-
 
 **A test version.** The registry lists it as experimental and as a test version. What is known to work and what is not is under [State](#state).
 
+## New in 0.3.0
+
+- **A game that waits for ComLynx can start**: the machine hears its own ComLynx bytes, as a real Lynx with nothing plugged in does.
+- **Short `.lnx` files**: a file shorter than its bank keeps the page size of its header.
+- **Optical sound**: the 3.5 mm audio jack is also an optical S/PDIF output (a mini-TOSLINK cable). It carries the sound of the core.
+- **A steadier picture for capture devices**: the HDMI vertical sync now starts together with a horizontal one.
+- **Picture changes**: the pause and the time of the question `Keep this picture?` follow the host's `Sync pause` and `Confirm time` (MultiCore 0.4.1).
+- **Boot ROM**: the host's ROM import (F8 System > `Cores and ROMs`, key **I**) finds your boot ROM under any file name.
+- **For scripts on the network**: the core describes status panels (the cartridge, the machine) and its operations `Play a cartridge` and `Save the picture` to clients of its web interface.
+- **A folder up** in the Library puts the cursor on the folder you came from.
+- Built with SDK 0.11.0. New bitstreams.
+
+`Smoothing: On` is as before: it still blurs this small picture a lot.
+
 ## What you need
 
 - MultiCore host 0.3.8 or later; `Restart Core` needs host 0.4.0.
@@ -59,7 +73,7 @@ On a board (0.1.0, XC7A50T, 2026-12-25): Roadblasters and a diagnostic cartridge
 
 Known faults and limits:
 
-- **Tetris did not start** up to 0.2.1. 0.2.2 removes two faults that can keep a game from starting (the ComLynx echo, the page size of short `.lnx` files); whether it was one of them is not known, not tried on a board.
+- **Tetris did not start** up to 0.2.1. 0.3.0 removes two faults that can keep a game from starting (the ComLynx echo, the page size of short `.lnx` files); whether it was one of them is not known, not tried on a board.
 - No cartridge with two banks or more than 512 KB, no ComLynx, no savestates, no rewind.
 - EEPROM saves and turned games are checked in simulation and in the app's test only, not on a board.
 
@@ -78,7 +92,8 @@ The results of the benches of 2026-12-25 are in `docs/evidence/`; the pipeline d
 
 ## Changelog
 
-- **0.2.2**: the machine hears its own ComLynx bytes, as on a real Lynx with nothing plugged in; a `.lnx` shorter than its bank keeps the header's page size. New bitstreams.
+- **0.3.0**: see [New in 0.3.0](#new-in-030).
+- **0.2.2**: the ComLynx echo and the page size of short `.lnx` files; not released on its own, part of 0.3.0.
 - **0.2.1**: SDK 0.10.0: the web page of the running core with the PIN of the host's page (host 0.4.0), one access key for the host and all cores, the MultiCore folder of host 0.4.0. The machine is unchanged.
 - **0.2.0**: for both FPGAs; SDK 0.9.0: `Reset` and `Restart Core` are the first two rows of F1, a new browser asks at the board. The first public version.
 - **0.1.0**: first test version, not published.

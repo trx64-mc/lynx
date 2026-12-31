@@ -81,7 +81,7 @@ Exelvision core made them), changed for this core. `tools/emu_round.sh` and `too
 from core-example's `tools/build_core.tcl`, `ab7db40`).
 
 `ci/`, the other files of `tools/` (without `homebrew.sh`), `tests/tools/`, `tests/coreapp/`, `vivado/`, `runners/`, `.github/` and `docs/upstream/` come from https://github.com/trx64-mc/sdk-foundation
-with `trx64mc-cli` 0.3.0 (`repo/stage`, `repo/tools`, `repo/pipeline`); `trx64.sources.toml` names the version of each file. The SDK is not in git: `sdk.pin` names its release and its SHA-256.
+with `trx64mc-cli` 0.3.0 (`repo/stage`, `repo/tools`, `repo/pipeline`); `trx64.sources.toml` names the version of each file. The host blocks `large-core-host`, `gideon-io-misc` and `sd-slow` (`blocks/host-platform/`) are those of release kit-0.3.0. The SDK is not in git: `sdk.pin` names its release and its SHA-256.
 
 ## Not in this repository
 
