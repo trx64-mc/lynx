@@ -5,9 +5,13 @@ The machine is the VHDL of [MiSTer's Atari Lynx core](https://github.com/MiSTer-
 
 **A test version.** The registry lists it as experimental and as a test version. What is known to work and what is not is under [State](#state).
 
-## New in 0.3.1
+## New in 0.4.0
 
-- **Sharper smoothing**: with `Smoothing: On` the edges of the picture are a short blend of 1 to 3 screen pixels (5 for a turned picture stretched with Fill) instead of a ramp over a whole Lynx pixel. `Smoothing: Off` is as before. New bitstreams.
+- **Apps on F6**: the core's menu has the page `Apps` as soon as an application with a page of its own is installed, for example the terminal (`terminal.u2a`). You add one in the File Browser of the host with **A** (MultiCore 0.4.1).
+- **A USB stick comes back** after a failed transfer. Before, one failed read or write gave the stick up until a restart ([#575](https://github.com/Jondalar/TRX64U-MultiCore/issues/575)).
+- **`SD` is on the screen only while an SD card is in.**
+- **Sharper smoothing**: with `Smoothing: On` the edges of the picture are a short blend of 1 to 3 screen pixels (5 for a turned picture stretched with Fill) instead of a ramp over a whole Lynx pixel. `Smoothing: Off` is as before.
+- Built with SDK 0.13.0. New bitstreams.
 
 ## New in 0.3.0
 
@@ -95,7 +99,7 @@ The results of the benches of 2026-12-25 are in `docs/evidence/`; the pipeline d
 
 ## Changelog
 
-- **0.3.1**: see [New in 0.3.1](#new-in-031).
+- **0.4.0**: see [New in 0.4.0](#new-in-040).
 - **0.3.0**: see [New in 0.3.0](#new-in-030).
 - **0.2.2**: the ComLynx echo and the page size of short `.lnx` files; not released on its own, part of 0.3.0.
 - **0.2.1**: SDK 0.10.0: the web page of the running core with the PIN of the host's page (host 0.4.0), one access key for the host and all cores, the MultiCore folder of host 0.4.0. The machine is unchanged.
