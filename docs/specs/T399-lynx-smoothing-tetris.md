@@ -79,7 +79,7 @@ data pin at 1 (no wait loop on the core's side); rotation does not touch the sta
   that followed a 13 (a transfer in text mode); in order they still do not start, and the places of the lost bytes cannot be told from the file alone.
   Lost: the app recognising such a file and sorting it: code for one damaged file; no other emulator or core takes it either.
 
-D2 and D3 came with 0.3.0. D1 is version 0.3.1.
+D2 and D3 came with 0.3.0. D1 is version 0.4.0 (built as 0.3.1, not released under that number).
 
 ## §4 Out
 
@@ -105,3 +105,5 @@ D2 and D3 came with 0.3.0. D1 is version 0.3.1.
   read, the last picture is frame 224 and nothing follows up to 540 million clocks (8.4 s).
 - 2027-01-01, S7 in simulation: the machine (`lynx_wrap` as Verilog, `sim/l2/mkmachine.sh`, Verilator) with the real boot ROM and the sorted `[b1]` shows "INSERT NAME" at frame 410 (447 million clocks of
   64 MHz, 7.0 s) and the game's field at frame 430, the same pictures as Handy with that file. In Handy the game was also played (pieces fall, turn and land). On a board: not yet.
+
+**S3, 2027-01-01 (run 53204708570):** timing met on both parts, WNS 50T +0.224 ns (0.3.0: +0.164), 100T +0.306 ns (+0.193). DSP 43 and block RAM 56 as in 0.3.0, 34 and 26 LUTs more. S4 and S7 wait for the board.
