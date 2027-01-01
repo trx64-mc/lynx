@@ -5,6 +5,10 @@ The machine is the VHDL of [MiSTer's Atari Lynx core](https://github.com/MiSTer-
 
 **A test version.** The registry lists it as experimental and as a test version. What is known to work and what is not is under [State](#state).
 
+## New in 0.3.1
+
+- **Sharper smoothing**: with `Smoothing: On` the edges of the picture are a short blend of 1 to 3 screen pixels (5 for a turned picture stretched with Fill) instead of a ramp over a whole Lynx pixel. `Smoothing: Off` is as before. New bitstreams.
+
 ## New in 0.3.0
 
 - **A game that waits for ComLynx can start**: the machine hears its own ComLynx bytes, as a real Lynx with nothing plugged in does.
@@ -16,8 +20,6 @@ The machine is the VHDL of [MiSTer's Atari Lynx core](https://github.com/MiSTer-
 - **For scripts on the network**: the core describes status panels (the cartridge, the machine) and its operations `Play a cartridge` and `Save the picture` to clients of its web interface.
 - **A folder up** in the Library puts the cursor on the folder you came from.
 - Built with SDK 0.11.0. New bitstreams.
-
-`Smoothing: On` is as before: it still blurs this small picture a lot.
 
 ## What you need
 
@@ -73,7 +75,8 @@ On a board (0.1.0, XC7A50T, 2026-12-25): Roadblasters and a diagnostic cartridge
 
 Known faults and limits:
 
-- **Tetris did not start** up to 0.2.1. 0.3.0 removes two faults that can keep a game from starting (the ComLynx echo, the page size of short `.lnx` files); whether it was one of them is not known, not tried on a board.
+- **The files "Tetris (1996)" `[b1]`, `[b2]` and `[b3]` do not start**: they are damaged copies (the two halves of every page are stored apart), and Handy does not start them either. A sound copy of the game
+  (T-Tris, 1993) starts in simulation; not tried on a board.
 - No cartridge with two banks or more than 512 KB, no ComLynx, no savestates, no rewind.
 - EEPROM saves and turned games are checked in simulation and in the app's test only, not on a board.
 
@@ -92,6 +95,7 @@ The results of the benches of 2026-12-25 are in `docs/evidence/`; the pipeline d
 
 ## Changelog
 
+- **0.3.1**: see [New in 0.3.1](#new-in-031).
 - **0.3.0**: see [New in 0.3.0](#new-in-030).
 - **0.2.2**: the ComLynx echo and the page size of short `.lnx` files; not released on its own, part of 0.3.0.
 - **0.2.1**: SDK 0.10.0: the web page of the running core with the PIN of the host's page (host 0.4.0), one access key for the host and all cores, the MultiCore folder of host 0.4.0. The machine is unchanged.

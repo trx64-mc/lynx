@@ -4,7 +4,7 @@
 id           = "lynx"
 name         = "Atari Lynx"                 # the .cor manifest's name; app/desc.toml [core] name is the same text
 short        = "LYNX"
-version      = "0.3.0"
+version      = "0.3.1"
 parts        = ["t50", "t100"]
 experimental = true
 # the files the gateware reads besides this core's own: the rows of stage.toml (stage path = file of this repository; the build stages each

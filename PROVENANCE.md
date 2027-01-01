@@ -77,7 +77,17 @@ the way the Lynx wires the chip as the emulators Handy and Mednafen document it;
 and `layer2_lynx.v` came from `trx64mc-cli init` (the example core's files, GPL-3.0-or-later); they are changed for the Lynx; the originals are in https://github.com/trx64-mc/core-example (`cores/example/`). The example's test picture
 (`lynx_dots.v`, `lynx_video.v`) is removed. `cores/lynx/rtl/lynx_xfer.v` is `exelvision_xfer.v` of the Exelvision core (https://github.com/trx64-mc/exelvision, same authors, GPL-3.0-or-later), copied
 under the name `lynx_xfer` and nothing else changed. `cores/lynx/sim/l2/tb_l2.cpp`, `l2.sh` and `unisim.v` are made from the example's layer2 bench (`cores/example/sim/l2/`, as the
-Exelvision core made them), changed for this core. `tools/emu_round.sh` and `tools/emu_round_profile.py` are the Exelvision core's copies (adapted from core-example's `tests/coreapp/emu/core_round.sh`, `ab7db40`), unchanged. `blocks/` is the kit's, see `trx64.sources.toml`. `cores/lynx/build.tcl` is the kit's `large_core.tcl` (adapted
+Exelvision core made them), changed for this core. `tools/emu_round.sh` and `tools/emu_round_profile.py` are the Exelvision core's copies (adapted from core-example's `tests/coreapp/emu/core_round.sh`, `ab7db40`), unchanged. `blocks/` is the kit's, see `trx64.sources.toml`.
+
+`cores/lynx/rtl/pix_layer.v` is the host's pixel layer, a copy of `blocks/host-platform/large-core-host/variants/vc20/pix_layer.v` of release kit-0.3.0 (commit
+`1d023ea6b5ddbeea1caef5dc7848417640cc5408`, the same bytes as in kit-0.1.0, sha256 as taken `043eb7f89034817a5b1e5a0ffb5ca84f17f47135ce1ca07789199126dda20f19`), changed:
+
+- **C3 (T399 D1, 2027-01-01): a steeper smoothing weight.** New module `pix_steep` and two registers `f_gh`, `f_gv` (the slope per axis, from the axis's step `f_qS` / `f_qSv`):
+  the blend of two source pixels lies in the last quarter of a source pixel when the picture is enlarged 6 times or more, in the last half from 3 times, over the whole
+  pixel below that (as in the kit's file). The two places that take the weight (`qq[1]`, `vwt`) read the steepened one. Nearest sampling and every other line are as taken.
+  `cores/lynx/stage.toml` stages this file as `host/pix_layer.v`; the kit's file stays in `blocks/` and is not built.
+
+`cores/lynx/build.tcl` is the kit's `large_core.tcl` (adapted
 from core-example's `tools/build_core.tcl`, `ab7db40`).
 
 `ci/`, the other files of `tools/` (without `homebrew.sh`), `tests/tools/`, `tests/coreapp/`, `vivado/`, `runners/`, `.github/` and `docs/upstream/` come from https://github.com/trx64-mc/sdk-foundation
